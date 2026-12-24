@@ -4284,7 +4284,7 @@ const acRefresh=()=>acUser(AAU().currentUser);
 /* ---------- 내 계정 백업 · 기기 이어 쓰기 ---------- */
 function acCloudOn(u){const base='users/'+u.uid+'/data';if(plBase!=base)plAttach(ADB(),base,'fb','f:'+u.uid);if(ACF.uid!=u.uid)acFriendsOn(u.uid)}
 function acCloudOff(){if(plKind=='fb')plDetach();acFriendsOff();ACF.pend=0}
-function acMeReady(p){ACF.fc=p.fc||ACF.fc;if(!p.fc)acFcMake().catch(()=>{});try{if(PET&&!PET.me.n&&p.name){PET.me.n=String(p.name).slice(0,12);pSave(true)}}catch(e){}}
+function acMeReady(p){ACF.fc=p.fc||ACF.fc;if(!p.fc)acFcMake().catch(()=>{});try{if(PET&&!PET.me.n&&p.name){PET.me.n=String(p.name).slice(0,12);pSave(true)}}catch(e){}if(plSt.s=='ok')acPubSave(true)}
 function acSyncChanged(first){if(first)try{if(PET&&!PET.me.n&&ACS.prof&&ACS.prof.name){PET.me.n=String(ACS.prof.name).slice(0,12);pSave(true)}}catch(e){}acCard();if(!$('#acSh').hidden&&['s','acct'].includes(ACS.view))acRender();if(first){pRRefresh();acPubSave(true);if(acCanPush())acSync(7)}}
 function acSyncTxt(){if(!navigator.onLine)return '인터넷이 끊겨 있어요. 이 기기에 저장해 두었다가 다시 연결되면 맞춰요.';
  if(plKind!='fb'||plSt.s=='wait')return '서버와 기록을 맞추는 중이에요…';if(plSt.s=='err')return '서버에 연결하지 못했어요. 이 기기에는 그대로 저장돼요.';
@@ -4302,7 +4302,7 @@ function csMerge(R,force,first){const rv=R&&R.v||{},ra=R&&R.at||{},m=csMeta(),pe
  if(mc)csSetRaw('csMeta',JSON.stringify(m));
  if(np&&plDb&&plKind=='fb')plDb.doc(plBase+'/set').set(up,{merge:true}).catch(()=>{});
  if(n)csApply(pend,first)}
-function acIdle(){const T=f=>{try{return !!f()}catch(e){return false}};return !(T(()=>TK.run)||T(()=>M.on)||T(()=>GM)||T(()=>sgOn||mOn||rOn)||T(()=>bkPlaying())||T(()=>B&&B.on)||T(()=>EAR.on)||T(()=>ivOn||cyOn))}
+function acIdle(){const T=f=>{try{return !!f()}catch(e){return false}};return !(T(()=>TK.run)||T(()=>M.on)||T(()=>GM)||T(()=>sgOn||mOn||rOn)||T(()=>bkPlaying())||T(()=>B&&B.on)||T(()=>EAR.on)||T(()=>ivOn||cyOn||kyOn))}
 function csApply(pend,first){let P={};try{P=JSON.parse(LSB.getItem('csPend')||'{}')||{}}catch(e){}Object.assign(P,pend);csSetRaw('csPend',JSON.stringify(P));
  let rel=0;try{rel=+sessionStorage.getItem('csRel')||0}catch(e){}
  if(Date.now()-rel>60000&&(!ACF.touch&&performance.now()<15000||first&&acIdle())){try{sessionStorage.setItem('csRel',String(Date.now()));sessionStorage.setItem('csRelT','1');if(!$('#acSh').hidden)sessionStorage.setItem('csOpen','1')}catch(e){}location.reload();return}
@@ -4315,10 +4315,12 @@ async function acFcMake(){if(!ACS.u||ACF.making)return;ACF.making=true;try{const
 function acCardClean(o){if(!o||typeof o!='object'||typeof o.i!='string'||!/^[a-z0-9]{6,24}$/.test(o.i)||typeof o.w!='string'||!/^\d{4}-\d\d-\d\d$/.test(o.w))return null;const N=(v,mx)=>Math.max(0,Math.min(mx,Math.round(+v)||0)),p=Array.isArray(o.p)?o.p:[0,0,'base'];
  return{i:o.i,n:String(o.n||'').trim().slice(0,12)||'친구',w:o.w,s:N(o.s,7*86400),t:N(o.t,1e8),k:N(o.k,9999),p:[N(p[0],SPC.length-1),N(p[1],4),typeof p[2]=='string'&&SKINS.hasOwnProperty(p[2])?p[2]:'base'],x:N(o.x,SPC.length),u:N(o.u,9e15)}}
 function pRRefresh(){try{const R=$('#petR');if(!R||!R.offsetParent)return;const a=document.activeElement;if(a&&R.contains(a)&&a.tagName=='INPUT')return;if(typeof pRen!='undefined'&&pRen)return;pRRender()}catch(e){}}
+/* 친구 카드 따라가기. 막 추가한 친구는 서버에 저장되기 전이라 막힐 수 있어서 몇 번 다시 해 봐요 */
+function acFriendSub(uid,f,n){ACF.subs[f]=fRef(f).onSnapshot(s=>{const v=s.exists?s.data():null;ACF.cards[f]=v?acCardClean(v.c):null;pRRefresh()},()=>{ACF.cards[f]=null;if(n<5)setTimeout(()=>{if(ACF.uid==uid&&ACF.subs[f])acFriendSub(uid,f,n+1)},700*(n+1))})}
 function acFriendsOn(uid){acFriendsOff();ACF.uid=uid;
  ACF.fu=ADB().collection('friends').where('us','array-contains',uid).onSnapshot(q=>{if(ACF.uid!=uid)return;const ids=new Set();q.docs.forEach(d=>{const us=(d.data()||{}).us||[];const o=us[0]==uid?us[1]:us[0];if(o)ids.add(o)});
   Object.keys(ACF.subs).forEach(f=>{if(!ids.has(f)){try{ACF.subs[f]()}catch(e){}delete ACF.subs[f];delete ACF.cards[f]}});
-  ids.forEach(f=>{if(ACF.subs[f])return;ACF.cards[f]=null;ACF.subs[f]=fRef(f).onSnapshot(s=>{const v=s.exists?s.data():null;ACF.cards[f]=v?acCardClean(v.c):null;pRRefresh()},()=>{ACF.cards[f]=null})});
+  ids.forEach(f=>{if(ACF.subs[f])return;ACF.cards[f]=null;acFriendSub(uid,f,0)});
   pRRefresh();acCard()},()=>{})}
 function acFriendsOff(){if(ACF.fu)try{ACF.fu()}catch(e){}ACF.fu=null;Object.values(ACF.subs).forEach(f=>{try{f()}catch(e){}});ACF.subs={};ACF.cards={};ACF.uid='';ACF.fc=''}
 function acPubSave(force){if(!acFcOn()||!PET)return;const now=Date.now();if(!force&&now-ACF.pubT<120000)return;ACF.pubT=now;const c=pCard(),uid=ACS.u.uid;
@@ -4435,6 +4437,10 @@ function acOpen(){const sh=$('#acSh');sh.hidden=false;document.documentElement.c
 function acClose(){ACS.lastV='';$('#acSh').hidden=true;document.documentElement.classList.remove('gnoscroll');ACS.stu=null;acCard()}
 function acGo(v){ACS.view=v;ACS.msg='';ACS.del='';acRender();const b=$('#acBd');if(b)b.scrollTop=0}
 const acTabs=c=>`<div class="acseg actabs">${[['login','로그인'],['joinP','개인'],['joinS','학원 학생'],['joinT','선생님']].map(([v,l])=>v==c?`<button type="button" class="on">${l}</button>`:`<button type="button" data-act="go" data-v="${v}">${l}</button>`).join('')}</div>`;
+/* 화면을 다시 그려도 적던 내용과 커서는 남겨요(서버 연결이나 새 소식이 도착할 때) */
+function acKeep(){const key=e=>{const f=e.form;return f&&e.name?[f.dataset.form,f.dataset.id||f.dataset.who||'',e.name].join('|'):''},els=()=>$$('#acBd form input,#acBd form textarea,#acBd form select'),box=$('#acBd'),st=box.scrollTop,m={},a=document.activeElement,ak=box.contains(a)?key(a):'';let ss=null;try{ss=[a.selectionStart,a.selectionEnd]}catch(e){}
+ els().forEach(e=>{const k=key(e);if(!k)return;if(e.type=='checkbox'){if(e.checked!=e.defaultChecked)m[k]=e.checked}else if(e.tagName=='SELECT'){if(e.selectedIndex>0)m[k]=e.value}else if(e.value!==e.defaultValue)m[k]=e.value});
+ return()=>{els().forEach(e=>{const k=key(e);if(k in m){if(e.type=='checkbox'){e.checked=m[k];if(e.dataset.act=='u14')acAct('u14',e)}else e.value=m[k]}if(k&&k==ak){e.focus({preventScroll:true});try{if(ss)e.setSelectionRange(ss[0],ss[1])}catch(x){}}});box.scrollTop=st}}
 function acRender(){const sh=$('#acSh');if(!sh||sh.hidden)return;let v=ACS.view,h='',T='학원';
  if(ACS.u&&(v=='login'||v=='joinP'||v=='joinS'||v=='joinT'))v=ACS.view=ACS.prof&&ACS.prof.role=='teacher'?'t':'s';
  if(!ACS.u&&!['login','joinP','joinS','joinT','reset'].includes(v))v=ACS.view='login';
@@ -4471,7 +4477,7 @@ function acRender(){const sh=$('#acSh');if(!sh||sh.hidden)return;let v=ACS.view,
  else if(v=='t')({T,h}=acViewT(M));
  else if(v=='stu')({T,h}=acViewStu(M));
  else if(v=='acct')({T,h}=acViewAcct(M));
- $('#acT').textContent=T;$('#acBack').style.visibility=(v=='stu'||v=='acct'||v=='reset')?'visible':'hidden';$('#acBd').innerHTML=h;
+ $('#acT').textContent=T;$('#acBack').style.visibility=(v=='stu'||v=='acct'||v=='reset')?'visible':'hidden';const kp=v==ACS.lastV&&!ACS.wipe?acKeep():null;ACS.wipe=0;$('#acBd').innerHTML=h;if(kp)kp();
  const bx=$('#acSh .acbox'),two=['login','joinP','joinS','joinT'].includes(v);bx.classList.toggle('two',two);bx.classList.toggle('wide',!two&&v!='reset');
  if(v!=ACS.lastV){ACS.lastV=v;if(['login','joinP','joinS','joinT','reset'].includes(v))try{if(matchMedia('(pointer:fine)').matches){const i=$('#acBd form input:not([type=checkbox])');if(i&&!i.value)i.focus()}}catch(e){}}}
 function acTaskHTML(t,logs,teacher){const p=acProg(t,logs),pct=Math.min(100,p.done/Math.max(1,t.days)*100),past=t.to<pToday();
@@ -4566,7 +4572,7 @@ async function acSubmit(k,f){const btn=f.querySelector('button.p');if(btn){if(bt
   if(!v.text){await acNoteRef(ACS.stu,'l-'+id).delete();ACS.snotes=ACS.snotes.filter(x=>x.id!='l-'+id)}
   else{const n={kind:'log',ref:id,text:v.text.slice(0,1000),at:Date.now(),by:ACS.prof.name||'선생님',info:`${d.getMonth()+1}/${d.getDate()} ${l.i} ${hm(l.d)}`};await acNoteRef(ACS.stu,'l-'+id).set(n);ACS.snotes=[Object.assign({id:'l-'+id},n)].concat(ACS.snotes.filter(x=>x.id!='l-'+id))}ACS.open['c'+id]=false}
  else if(k=='delme'){await acDeleteMe(v.pw);ACS.msg='';acGo('login')}
- acRender()}catch(e){const m=e&&e.m||acMsgOf(e);ACS.ok=0;ACS.msg=m;if(document.contains(f))acFormMsg(f,m);else acRender()}finally{if(btn&&document.contains(btn))btn.disabled=false}}
+ ACS.wipe=1;acRender()}catch(e){const m=e&&e.m||acMsgOf(e);ACS.ok=0;ACS.msg=m;if(document.contains(f))acFormMsg(f,m);else acRender()}finally{if(btn&&document.contains(btn))btn.disabled=false}}
 function acFormMsg(f,m){let p=f.querySelector('.acmsg');if(!p){p=document.createElement('p');p.className='acmsg';p.setAttribute('role','alert');const b=f.querySelector('button.p');(b?b.parentNode:f).insertBefore(p,b)}p.textContent=m;try{p.scrollIntoView({block:'nearest'})}catch(e){}}
 function acInit(){const el=$('#acCard');if(!el)return;document.body.appendChild($('#acSh'));
  $('#acX').onclick=acClose;$('#acSh').addEventListener('click',e=>{if(e.target.id=='acSh'&&innerWidth>=700)acClose()});$('#acBack').onclick=()=>{ACS.stu=null;acGo(ACS.prof&&ACS.prof.role=='teacher'?'t':ACS.u?'s':'login')};
