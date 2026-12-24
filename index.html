@@ -1097,6 +1097,7 @@ html.gnoscroll,html.gnoscroll body{overflow:hidden}
 @keyframes pshk{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
 .pmv.prr1{background:radial-gradient(circle,rgba(47,127,240,.35),transparent 68%)}
 .pmv.prr2{background:radial-gradient(circle,rgba(139,92,246,.45),transparent 68%)}
+.pmv.prr4{background:radial-gradient(circle,rgba(125,143,255,.75),transparent 70%);animation:pglow 1.6s ease-in-out infinite}
 .pmv.prr3{background:radial-gradient(circle,rgba(255,207,51,.65),transparent 70%);animation:pglow 1.6s ease-in-out infinite}
 @keyframes pglow{50%{transform:scale(1.06)}}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .petcn{color:#ffd666;background:rgba(255,207,51,.14);border-color:rgba(255,207,51,.35)}:root:not([data-theme="light"]) .pqh span,:root:not([data-theme="light"]) .ph small{color:#ffcf4d}}
@@ -1777,7 +1778,7 @@ var LSB={getItem:k=>window.localStorage.getItem('bp.'+k),setItem(k,v){window.loc
   if(mine&&old!==String(v)&&(old!==null||window.csTouched))try{const m=meta();m[k]=Date.now();o.call(LS,'csMeta',JSON.stringify(m));if(typeof csDirty=='function')csDirty(k)}catch(e){}}}catch(e){}})();
 /* 아이폰 홈 화면 앱(iOS 26): 내용이 화면보다 짧은 탭에서는 화면이 상태바 높이만큼 짧게 잡혀 아래 탭 바가 떠요.
    문서를 늘 화면 높이 이상으로 두면 화면을 끝까지 써요. (WebKit 301108) */
-const APPV='2.0';
+const APPV='2.1';
 (function(){const ios=/iPhone|iPod/.test(navigator.userAgent)&&navigator.standalone===true;if(!ios)return;
  const fit=()=>{const pt=innerHeight>=innerWidth,H=pt?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height);document.documentElement.style.minHeight=H+'px'};
  fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,300));addEventListener('pageshow',fit)})();
@@ -3580,25 +3581,25 @@ function mediaBox(el,e,kind){const m=mediaMsg(e,kind),here=location.href.indexOf
  el.innerHTML=`<b>${esc(m.t)}</b><span>${esc(m.d)}</span>${m.link&&!here?`<a class="sc2" href="${APP_URL}" target="_blank" rel="noopener">앱 주소로 열기 ↗</a>`:''}`}
 
 /* ===== 연습 펫: 연습 시간으로 알을 키워요 · 일일 퀘스트 · 알 뽑기 · 스킨 · 도감 ===== */
-const PRN=['노말','레어','영웅','희귀'],PRC=['#7c8a99','#2f7ff0','#8b5cf6','#e0a100'],PRM=[1,1.5,2,3];
+const PRN=['노말','레어','영웅','희귀','SSR'],PRC=['#7c8a99','#2f7ff0','#8b5cf6','#e0a100','#4f5fe0'],PRM=[1,1.5,2,3,3];
 const PSTG=['알','유아기','사춘기','성인','개쩌는 베이시스트'],PNEED=[30,90,210,390];/* 단계마다 필요한 누적 연습(분) · 등급 배수 곱해요 */
-/* 베이시스트 50명 — 실제 인물이 아니라 장르·스타일로 만든 캐릭터예요
+/* 베이시스트 60명 — 장르·스타일로 만든 캐릭터예요. 저장된 펫이 번호로 이어지니 새 캐릭터는 맨 끝에만 더해요
    [이름, 등급, 피부, 머리모양, 머리색, 옷, 옷색, 옷색2, 바지('skin'=맨다리), 모자, 안경, 베이스, 베이스색('burst:가운데:가장자리'), 효과, 모자색] */
 const SPC=[
-['버스킹 베이시스트',0,1,8,'#6b4226','tee','#f2b134','#d9502f','#3d5a80','','','acou','#e3b072','note'],
-['포크 베이시스트',0,0,9,'#c98a4b','flannel','#5f8f4e','#f1e3c6','#4a6fa5','','','acou','#d9a35f','petal'],
-['블루스 베이시스트',0,4,0,'#2b2222','suit','#2f3e66','#c0392b','#2a2f45','fedora','','arch','burst:#f2a33a:#5a1d0e','note','#3b3b46'],
+['버스킹 베이시스트',0,1,8,'#6b4226','tee','#f2b134','#d9502f','#3d5a80','','','strat','#e3b072','note'],
+['포크 베이시스트',0,0,9,'#c98a4b','flannel','#5f8f4e','#f1e3c6','#4a6fa5','','','up','#d9a35f','petal'],
+['블루스 베이시스트',0,4,0,'#2b2222','suit','#2f3e66','#c0392b','#2a2f45','fedora','','up','burst:#f2a33a:#5a1d0e','note','#3b3b46'],
 ['펑크 베이시스트',0,1,4,'#ff4f9a','leather','#23232b','#f4f4f4','#1d1d24','','','sg','#c62828','bolt'],
 ['그런지 베이시스트',0,0,2,'#d9b45a','flannel','#a8322d','#2b2b2b','#5b6f8f','beanie','','strat','#7aa7d8','spark','#55555f'],
 ['인디 베이시스트',0,2,6,'#4a2f1d','turtle','#e0a526','#2d6a4f','#3b3b46','','round','tele','#f3e5c0','petal'],
 ['시티팝 베이시스트',0,1,6,'#2b2222','suit','#f7b5c4','#7fb7e6','#f3f0ea','','shades','strat','#fafafa','star'],
 ['레게 베이시스트',0,5,3,'#2b2222','tee','#2e8b57','#f2c94c','#3b3b46','beanie','','tele','#e8c27a','note','#d63c3c'],
-['클래식 베이시스트',0,2,7,'#4a2f1d','dress','#24345c','#e8d7a8','skin','','','clas','#e9b46a','petal'],
+['클래식 베이시스트',0,2,7,'#4a2f1d','dress','#24345c','#e8d7a8','skin','','','up','#e9b46a','petal'],
 ['캠프파이어 베이시스트',0,3,0,'#6b4226','flannel','#e07a2e','#3b2a20','#4a6fa5','cap','','acou','#d39b5a','fire','#2f6b4f'],
-['찬양팀 베이시스트',0,1,8,'#4a2f1d','hoodie','#8a94a6','#ffffff','#3d5a80','','round','acou','#e3b072','spark'],
+['찬양팀 베이시스트',0,1,8,'#4a2f1d','hoodie','#8a94a6','#ffffff','#3d5a80','','round','tele','#e3b072','spark'],
 ['밴드부 베이시스트',0,0,1,'#2b2222','tee','#ffffff','#e63946','#59606e','','','strat','#e63946','star'],
-['카페 라이브 베이시스트',0,2,5,'#6b4226','turtle','#d8c3a5','#8d6e63','#4e4a46','','','acou','#c98d55','heart'],
-['로커빌리 베이시스트',0,1,10,'#2b2222','tee','#f4f4f4','#c0392b','#2c4a7a','','','arch','#e8742a','star'],
+['카페 라이브 베이시스트',0,2,5,'#6b4226','turtle','#d8c3a5','#8d6e63','#4e4a46','','','up','#c98d55','heart'],
+['로커빌리 베이시스트',0,1,10,'#2b2222','tee','#f4f4f4','#c0392b','#2c4a7a','','','up','#e8742a','star'],
 ['하드록 베이시스트',0,2,2,'#2b2222','tank','#1f1f26','#d62828','#2a2a33','band','','lp','burst:#f0b040:#8a1c12','bolt','#d62828'],
 ['팝펑크 베이시스트',0,0,1,'#3a7bd5','tee','#e63946','#ffffff','#22232b','cap','','tele','#1f1f26','star','#22232b'],
 ['이모 베이시스트',0,0,8,'#2b2222','hoodie','#25252e','#8e5bd6','#22232b','','','tele','#f2f2f2','heart'],
@@ -3606,35 +3607,45 @@ const SPC=[
 ['사이키델릭 베이시스트',0,1,3,'#e07a2e','hawaii','#7b2cbf','#ffd23f','#c75b39','','round','sg','#e86a92','bubble'],
 ['모던록 베이시스트',0,3,0,'#4a2f1d','leather','#7a4a2a','#d8d8d8','#2c3e50','','','tele','#3d5a80','note'],
 ['J-록 베이시스트',0,0,1,'#cfd4dc','leather','#b3202a','#22232b','#1d1d24','','','strat','#1f1f26','bolt'],
-['발라드 베이시스트',0,1,6,'#4a2f1d','turtle','#f4f1ea','#c9a27e','#8a8f99','','','acou','#e6b77a','heart'],
-['싱어송라이터 베이시스트',0,2,5,'#c98a4b','flannel','#3a6ea5','#dfe7f1','#4a4a55','','round','acou','#d6a066','petal'],
+['발라드 베이시스트',0,1,6,'#4a2f1d','turtle','#f4f1ea','#c9a27e','#8a8f99','','','tele','#e6b77a','heart'],
+['싱어송라이터 베이시스트',0,2,5,'#c98a4b','flannel','#3a6ea5','#dfe7f1','#4a4a55','','round','strat','#d6a066','petal'],
 ['로파이 베이시스트',0,3,7,'#2b2222','hoodie','#b9a6e0','#ffffff','#5b5e6b','beanie','','tele','#f1e3c0','bubble','#f2efe8'],
 ['스카 베이시스트',0,4,0,'#2b2222','suit','#1f1f26','#f4f4f4','#1f1f26','fedora','shades','tele','#f4f4f4','note','#1f1f26'],
 ['하와이안 베이시스트',0,3,9,'#2b2222','hawaii','#e63946','#ffffff','#f1e9da','straw','','acou','#b5651d','petal'],
-['라틴 베이시스트',0,3,10,'#2b2222','vest','#b3202a','#f4f4f4','#1f1f26','','','clas','#d9944f','heart'],
-['가스펠 베이시스트',0,5,0,'#2b2222','suit','#6a3d9a','#ffd23f','#2a2a33','','','arch','burst:#f6c25a:#7a3a10','spark'],
+['라틴 베이시스트',0,3,10,'#2b2222','vest','#b3202a','#f4f4f4','#1f1f26','','','up','#d9944f','heart'],
+['가스펠 베이시스트',0,5,0,'#2b2222','suit','#6a3d9a','#ffd23f','#2a2a33','','','tele','burst:#f6c25a:#7a3a10','spark'],
 ['R&B 베이시스트',0,4,3,'#2b2222','turtle','#7d1d3f','#d8b46a','#2a2a33','','shades','strat','#f4f4f4','heart'],
 ['디스코 베이시스트',0,4,3,'#2b2222','ruffle','#ffffff','#ffcf33','#ffffff','','star','strat','#ff8fb1','spark'],
 ['프로그레시브 베이시스트',0,0,2,'#4a2f1d','turtle','#22232b','#3a7bd5','#2a2a33','','round','strat','#2f4fa8','star'],
 ['스래시 베이시스트',0,1,2,'#2b2222','tank','#1f1f26','#f4f4f4','#3b4a6b','band','','v','#1f1f26','bolt','#f4f4f4'],
 ['개러지 록 베이시스트',0,2,8,'#6b4226','denim','#4a6fa5','#f4f4f4','#2a2a33','','shades','sg','#b3202a','note'],
 ['슈게이즈 베이시스트',0,0,6,'#c98a4b','hoodie','#f4b6c2','#ffffff','#6b7a99','','','tele','#bfe3d6','bubble'],
-['플라멩코 베이시스트',1,2,7,'#2b2222','dress','#c62828','#1f1f26','skin','flower','','clas','#e3a35a','petal','#ff4f6d'],
+['플라멩코 베이시스트',1,2,7,'#2b2222','dress','#c62828','#1f1f26','skin','flower','','up','#e3a35a','petal','#ff4f6d'],
 ['펑키 고스트노트 베이시스트',1,4,3,'#2b2222','suit','#f08a24','#ffd23f','#7a3e12','','shades','tele','#f4f4f4','star'],
 ['슬랩 베이시스트',1,1,0,'#6b4226','vest','#7a4a2a','#f4e8d0','#3d5a80','cowboy','','tele','#f2c46d','spark','#c79a5b'],
-['핑거스타일 베이시스트',1,2,8,'#4a2f1d','turtle','#355c4d','#d8c3a5','#3b3b46','','round','acou','#e3b072','note'],
-['프렛리스 베이시스트',1,3,2,'#9aa0a8','vest','#4a6fa5','#e9e1d1','#2a2a33','fedora','shades','arch','#c9ccd3','note','#3b3b46'],
+['핑거스타일 베이시스트',1,2,8,'#4a2f1d','turtle','#355c4d','#d8c3a5','#3b3b46','','round','tele','#e3b072','note'],
+['프렛리스 베이시스트',1,3,2,'#9aa0a8','vest','#4a6fa5','#e9e1d1','#2a2a33','fedora','shades','sg','#c9ccd3','note','#3b3b46'],
 ['서프 록 베이시스트',1,1,1,'#f0d78c','hawaii','#2bb3c0','#ffffff','#f1e9da','','shades','strat','#7fcfb4','bubble'],
 ['네오소울 베이시스트',1,4,3,'#2b2222','turtle','#d9a441','#6b4226','#3b3b46','beret','round','strat','#f2ede4','heart','#5a3d2b'],
 ['워십 리드 베이시스트',1,1,8,'#6b4226','denim','#4a6fa5','#f4f4f4','#2a2a33','','','strat','burst:#f2d38a:#7a4a1c','spark'],
-['집시 재즈 베이시스트',1,2,10,'#2b2222','vest','#3b3b46','#f4f4f4','#3b3b46','beret','','acou','#e0b06a','note','#2b2b33'],
+['집시 재즈 베이시스트',1,2,10,'#2b2222','vest','#3b3b46','#f4f4f4','#3b3b46','beret','','up','#e0b06a','note','#2b2b33'],
 ['세션 베이시스트',1,0,0,'#4a2f1d','suit','#59606e','#3a7bd5','#2a2a33','','round','strat','#c62828','star'],
-['블루스 마스터 베이시스트',2,5,0,'#cfd4dc','suit','#7d1d3f','#ffd23f','#2a2a33','fedora','round','arch','burst:#f2a33a:#6e0f12','note','#2b2b33'],
-['재즈 마에스트로 베이시스트',2,2,10,'#2b2222','suit','#1f1f26','#d4a017','#1f1f26','beret','round','arch','burst:#f6d28a:#8a5a1c','star','#8e2b2b'],
+['블루스 마스터 베이시스트',2,5,0,'#cfd4dc','suit','#7d1d3f','#ffd23f','#2a2a33','fedora','round','lp','burst:#f2a33a:#6e0f12','note','#2b2b33'],
+['재즈 마에스트로 베이시스트',2,2,10,'#2b2222','suit','#1f1f26','#d4a017','#1f1f26','beret','round','up','burst:#f6d28a:#8a5a1c','star','#8e2b2b'],
 ['스타디움 록스타 베이시스트',2,1,9,'#2b2222','leather','#c0392b','#1f1f26','#1f1f26','','star','lp','burst:#ffd77a:#b31b1b','fire'],
 ['메탈 스리핑거 베이시스트',2,0,2,'#1f1f26','cape','#1f1f26','#7a0f1a','#1f1f26','band','','v','#2b2b33','fire','#c62828'],
 ['우주 퓨전 베이시스트',2,3,11,'#cfd4dc','cape','#2b2d6e','#64dfdf','#1f2340','','star','sg','#64dfdf','star'],
-['전설의 황금손 베이시스트',3,2,9,'#ffcf33','cape','#fff3c4','#d4a017','#f4ecd0','','','lp','burst:#fff2a8:#d49a00','spark']];
+['전설의 황금손 베이시스트',3,2,9,'#ffcf33','cape','#fff3c4','#d4a017','#f4ecd0','','','lp','burst:#fff2a8:#d49a00','spark'],
+['김연월',4,0,2,'#dfe6ff','cape','#27306b','#c9d4ff','#1b2150','','','sg','burst:#eef2ff:#4a5ad0','moon'],
+['워킹 베이스 베이시스트',0,4,0,'#2b2222','vest','#2f3e66','#f4f4f4','#2a2f45','fedora','round','up','#a5562a','note','#2f3e66'],
+['모타운 베이시스트',0,5,0,'#2b2222','suit','#2a9d8f','#ffd23f','#1f4e4a','','','strat','burst:#f2b04a:#4a1c0e','heart'],
+['피크 베이시스트',0,0,1,'#e63946','denim','#3a5a8c','#ffffff','#22232b','','','strat','#1f1f26','bolt'],
+['더브 베이시스트',0,4,3,'#2b2222','hoodie','#f2c94c','#2e8b57','#3b3b46','beanie','shades','tele','#2e8b57','bubble','#2e8b57'],
+['신스팝 베이시스트',1,1,6,'#ff7ac6','leather','#4d2c91','#64dfdf','#1f1f3a','','shades','sg','#64dfdf','star'],
+['루프 스테이션 베이시스트',1,2,8,'#2b2222','hoodie','#ff8c42','#ffffff','#2c3e50','cap','','tele','#ffffff','bubble','#2c3e50'],
+['코드 멜로디 베이시스트',1,3,9,'#4a2f1d','turtle','#9b5de5','#f4f4f4','#3b3b46','beret','round','sg','burst:#e8b06a:#6b3a1c','petal','#5a3d8a'],
+['태핑 베이시스트',2,1,5,'#3a7bd5','tank','#1f1f26','#ffd23f','#2a2a33','band','','sg','burst:#7fe0ff:#1b3f9c','bolt','#ffd23f'],
+['6현 솔로 베이시스트',2,4,10,'#2b2222','suit','#3c1361','#e0a526','#1f1f26','','shades','sg','burst:#e0954a:#3a1408','fire']];
 /* 스킨: 베이스 색 · 무대복 · 소품 (예전에 산 스킨은 같은 자리로 이어져요) */
 const SKINS={base:{n:'기본',p:0},mint:{n:'서프 그린 베이스',p:100,g:'#8fd3bd'},sakura:{n:'체리 선버스트 베이스',p:120,g:'burst:#ffb347:#9b111e'},night:{n:'올블랙 무대복',p:150,out:['#22232b','#3a3b45','#1b1c22'],g:'#1f1f26'},gold:{n:'황금 베이스',p:250,g:'burst:#fff2a8:#c99400',spark:1},
  ribbon:{n:'페달보드',p:120,acc:'pedal'},beanie:{n:'비니',p:80,acc:'beanie'},shades:{n:'선글라스',p:90,acc:'shades'},scarf:{n:'반다나',p:80,acc:'bandana'},headset:{n:'헤드폰',p:110,acc:'headset'}};
@@ -3662,18 +3673,21 @@ function pFx(t,x,y,s,c){const f=v=>v.toFixed(1);
  if(t=='fire')return `<path d="M${f(x)} ${f(y+s)}C${f(x-s*.95)} ${f(y+s*.25)} ${f(x-s*.4)} ${f(y-s*.4)} ${f(x)} ${f(y-s*1.15)}C${f(x+s*.2)} ${f(y-s*.4)} ${f(x+s*.95)} ${f(y-s*.2)} ${f(x+s*.7)} ${f(y+s*.45)}C${f(x+s*.5)} ${f(y+s*.9)} ${f(x+s*.2)} ${f(y+s)} ${f(x)} ${f(y+s)}Z" fill="${c}"/><path d="M${f(x)} ${f(y+s*.85)}C${f(x-s*.45)} ${f(y+s*.4)} ${f(x-s*.1)} ${f(y)} ${f(x+s*.05)} ${f(y-s*.35)}C${f(x+s*.45)} ${f(y+s*.15)} ${f(x+s*.3)} ${f(y+s*.7)} ${f(x)} ${f(y+s*.85)}Z" fill="#ffe066"/>`;
  if(t=='bolt')return `<path d="M${f(x+s*.25)} ${f(y-s)}L${f(x-s*.55)} ${f(y+s*.15)}L${f(x-s*.02)} ${f(y+s*.15)}L${f(x-s*.28)} ${f(y+s)}L${f(x+s*.6)} ${f(y-s*.22)}L${f(x+s*.08)} ${f(y-s*.22)}Z" fill="${c}" stroke="#7a5a00" stroke-width="1" stroke-linejoin="round"/>`;
  if(t=='star')return pStar(x,y,s,c);
+ if(t=='moon')return `<path d="M${f(x+s*.35)} ${f(y-s*.85)}A${f(s*.9)} ${f(s*.9)} 0 1 0 ${f(x+s*.8)} ${f(y+s*.45)}A${f(s*.75)} ${f(s*.75)} 0 0 1 ${f(x+s*.35)} ${f(y-s*.85)}Z" fill="#ffe28a" stroke="${c}" stroke-width=".8"/>`;
  if(t=='heart')return pHeart(x,y,s*.8,c);
  if(t=='petal'){let g='';for(let i=0;i<5;i++){const a=i*1.2566-1.5708;g+=`<circle cx="${f(x+Math.cos(a)*s*.45)}" cy="${f(y+Math.sin(a)*s*.45)}" r="${f(s*.4)}" fill="${c}"/>`}return g+`<circle cx="${f(x)}" cy="${f(y)}" r="${f(s*.28)}" fill="#ffd23f"/>`}
  if(t=='bubble')return `<circle cx="${f(x)}" cy="${f(y)}" r="${f(s*.72)}" fill="${c}" fill-opacity=".18" stroke="${c}" stroke-width="1.6"/><circle cx="${f(x-s*.25)}" cy="${f(y-s*.25)}" r="${f(s*.16)}" fill="#fff" opacity=".85"/>`;
  return `<path d="M${f(x)} ${f(y-s)}Q${f(x+s*.16)} ${f(y-s*.16)} ${f(x+s)} ${f(y)}Q${f(x+s*.16)} ${f(y+s*.16)} ${f(x)} ${f(y+s)}Q${f(x-s*.16)} ${f(y+s*.16)} ${f(x-s)} ${f(y)}Q${f(x-s*.16)} ${f(y-s*.16)} ${f(x)} ${f(y-s)}Z" fill="${c}"/>`}
 /* 베이스: 몸통이 (0,0), 넥이 위쪽(-y)으로 */
-const PGB={strat:'M-7 -21C-7 -27 -13 -33 -17 -27C-20 -21 -16 -13 -19 -5C-25 8 -23 30 0 30C23 30 26 10 21 -1C18 -8 22 -15 19 -22C17 -27 11 -26 8 -19C6 -15 -5 -15 -7 -21Z',
- tele:'M-6 -19C-8 -26 -16 -26 -17 -18C-18 -11 -15 -6 -18 2C-23 14 -20 30 0 30C20 30 23 14 18 2C15 -5 17 -10 15 -15C13 -19 8 -18 6 -13Z',
+const PGB={strat:'M-6 -15C-8 -22 -11 -37 -18 -38C-25 -38 -23 -26 -21 -14C-20 -4 -26 5 -25 17C-23 31 -8 33 2 32C17 31 25 24 23 11C21 2 17 -2 19 -10C21 -19 19 -26 14 -26C9 -26 8 -19 6 -15Z',
+ tele:'M-6 -14C-9 -20 -13 -34 -20 -34C-26 -33 -23 -22 -21 -12C-19 -2 -23 6 -21 18C-18 31 -4 32 5 32C19 31 27 22 24 9C22 0 17 -4 18 -12C20 -21 17 -27 13 -25C8 -23 8 -17 6 -14Z',
  lp:'M-6 -19C-9 -26 -18 -25 -18 -16C-18 -9 -15 -5 -18 3C-23 16 -19 31 0 31C19 31 23 16 18 4C15 -3 17 -9 14 -14C11 -19 7 -17 5 -12Z',
  v:'M-4 -18L-25 28Q-22 32 -15 31L0 9L15 31Q22 32 25 28L4 -18Z',
- sg:'M-6 -19L-14 -31Q-19 -30 -19 -24C-20 -14 -21 -2 -20 8C-19 24 -10 30 0 30C10 30 19 24 20 8C21 -2 20 -14 19 -24Q19 -30 14 -31L6 -19Z',
+ sg:'M-6 -14C-7 -22 -10 -41 -16 -42C-22 -42 -21 -29 -19 -15C-17 -4 -22 6 -21 17C-18 30 -6 31 2 30C15 29 22 21 20 9C18 0 15 -4 17 -14C19 -24 18 -32 14 -32C9 -31 8 -20 6 -14Z',
+ up:'M0 -33C9 -33 15 -28 16 -20C17 -12 11 -9 11 -3C11 3 21 6 22 18C23 32 12 38 0 38C-12 38 -23 32 -22 18C-21 6 -11 3 -11 -3C-11 -9 -17 -12 -16 -20C-15 -28 -9 -33 0 -33Z',
  acou:'M0 -26C13 -26 18 -19 16 -11C14 -5 12 -3 14 1C24 6 27 31 0 32C-27 31 -24 6 -14 1C-12 -3 -14 -5 -16 -11C-18 -19 -13 -26 0 -26Z'};
 function pGuitar(t,col,uid,defs){const fill=pFill(col,'gb'+uid,defs),base=pSolid(col),ol=pShade(base,-.5),hw='#d9dde3',maple=t=='strat'||t=='tele',fb=maple?'#e3b878':'#4a2c1a',ac=t=='acou'||t=='clas'||t=='arch',sc=t=='clas'?.9:t=='arch'?1.1:1,top=ac?-22:-16;
+ if(t=='up'){const st4=[-2.1,-.7,.7,2.1];return `<path d="M0 36V46" stroke="#8a8f99" stroke-width="2" stroke-linecap="round"/><path d="${PGB.up}" fill="${fill}" stroke="${ol}" stroke-width="1.8"/><path d="M-3 -30L-2.6 -94H2.6L3 -30L3.4 -4H-3.4Z" fill="#2a1a12" stroke="#140c08" stroke-width=".8"/><path d="M-2.8 -94L-4 -108Q-4 -116 1 -116Q6 -115 4.6 -110Q3 -107 1.6 -110M2.8 -94L4 -106" fill="none" stroke="${ol}" stroke-width="3.4" stroke-linecap="round"/><path d="M-3 -94H3L3.6 -108H-3.6Z" fill="${base}"/>${[-98,-105].map(y=>`<path d="M-9 ${y}H9" stroke="#d9dde3" stroke-width="1.5" stroke-linecap="round"/><circle cx="-9" cy="${y}" r="2" fill="#d9dde3"/><circle cx="9" cy="${y}" r="2" fill="#d9dde3"/>`).join('')}<path d="M-10 4C-7 5 -12 13 -8 16M10 4C7 5 12 13 8 16" stroke="#1a1210" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M-7 14L-5 9H5L7 14Z" fill="#e8c795" stroke="#7a5230" stroke-width=".6"/><path d="M-3.4 20H3.4L2.4 34H-2.4Z" fill="#1f1512"/>${st4.map(x=>`<path d="M${x*.8} -94L${x*1.5} 10L${x} 21" stroke="#f2f2f2" stroke-width=".6" fill="none" opacity=".9"/>`).join('')}`}
 /* 베이스: 넥이 길고 줄감개가 넷 */
  let g=`<rect x="-3.8" y="-98" width="7.6" height="${98+top+4}" rx="1.5" fill="${fb}" stroke="${pShade(fb,-.45)}" stroke-width="1"/>`;
  for(let i=0;i<10;i++)g+=`<path d="M-3.6 ${-91+i*7.2}H3.6" stroke="#cfd3d8" stroke-width=".6"/>`;
@@ -3683,11 +3697,11 @@ function pGuitar(t,col,uid,defs){const fill=pFill(col,'gb'+uid,defs),base=pSolid
  else g+=(t=='v'?`<path d="M-3.8 -98L-7 -117L0 -125L7 -117L3.8 -98Z" fill="${fill}" stroke="${ol}" stroke-width="1"/>`:`<path d="M-3.8 -98L-7 -101L-7.5 -120Q0 -124 7.5 -120L7 -101L3.8 -98Z" fill="${ac?'#8a5a32':'#24201e'}" stroke="#141110" stroke-width="1"/>`)+[-105,-114].map(y=>peg(-10,y)+peg(10,y)).join('');
  g+=`<g transform="scale(${sc})"><path d="${PGB[ac?'acou':t]}" fill="${fill}" stroke="${ol}" stroke-width="1.7" stroke-linejoin="round"/>`;
  const hb=(y,c)=>`<rect x="-6" y="${y}" width="12" height="5" rx="1.2" fill="${c}" stroke="#1a1614" stroke-width=".6"/>`;
- if(t=='strat')g+=`<path d="M-5 -16C-11 -17 -15 -9 -15 -2C-15 9 -10 17 -2 19L11 13C15 5 14 -5 10 -11C7 -15 0 -14 -5 -16Z" fill="#f6f3ea" stroke="${ol}" stroke-width=".7"/><rect x="-6" y="-5" width="6" height="4" rx="1" fill="#1f1f26"/><rect x="0" y="-2" width="6" height="4" rx="1" fill="#1f1f26"/><rect x="-5.5" y="8" width="11" height="3" rx="1.2" fill="#1f1f26"/><rect x="-6" y="14" width="12" height="3.5" rx="1" fill="${hw}"/><circle cx="9" cy="8" r="1.8" fill="#fff" stroke="#9a948a" stroke-width=".5"/><circle cx="10.5" cy="13" r="1.8" fill="#fff" stroke="#9a948a" stroke-width=".5"/>`;
- else if(t=='tele')g+=`<path d="M-7 -15L4 -15L8 -6L5 2L-11 2L-12 -8Z" fill="#f6f3ea" stroke="${ol}" stroke-width=".7"/><rect x="-4.5" y="-11" width="9" height="4" rx="2" fill="${hw}"/><rect x="-6.5" y="9" width="13" height="10" rx="1.5" fill="${hw}" stroke="#8a8f99" stroke-width=".5"/><rect x="-4.5" y="11" width="9" height="3" rx="1.2" fill="#2a2522" transform="rotate(-8 0 12.5)"/><rect x="9" y="6" width="4" height="13" rx="2" fill="${hw}" transform="rotate(-20 11 12)"/>`;
+ if(t=='strat')g+=`<path d="M-6 -14C-14 -16 -17 -6 -16 2C-16 13 -8 20 2 20L15 14C17 5 14 -4 10 -10L6 -14Z" fill="#f6f3ea" stroke="${ol}" stroke-width=".7"/><rect x="-7" y="0" width="7" height="5" rx="1.2" fill="#1f1f26"/><rect x="0" y="4" width="7" height="5" rx="1.2" fill="#1f1f26"/><rect x="-6.5" y="19" width="13" height="6" rx="1" fill="${hw}" stroke="#8a8f99" stroke-width=".5"/><circle cx="12" cy="8" r="1.9" fill="${hw}"/><circle cx="12.5" cy="13" r="1.9" fill="${hw}"/>`;
+ else if(t=='tele')g+=`<path d="M-6 -13C-13 -14 -15 -6 -14 2L-9 10L9 6L13 -6L6 -13Z" fill="#7a2f22" stroke="${ol}" stroke-width=".7"/><rect x="-7" y="-3" width="14" height="3.6" rx="1.6" fill="#1f1f26"/><rect x="-7" y="12" width="14" height="3.6" rx="1.6" fill="#1f1f26"/><rect x="-6.5" y="20" width="13" height="6" rx="1" fill="${hw}" stroke="#8a8f99" stroke-width=".5"/><g fill="${hw}"><circle cx="13" cy="7" r="1.8"/><circle cx="14.5" cy="12.5" r="1.8"/><circle cx="15" cy="18" r="1.6"/></g>`;
  else if(t=='lp')g+=`<path d="M7 -12C12 -12 13 -4 10 2L5 -2Z" fill="#1f1f26"/>${hb(-10,'#f1e6c8')}${hb(2,'#f1e6c8')}<rect x="-6" y="10" width="12" height="2.5" rx="1" fill="${hw}"/><rect x="-5" y="15" width="10" height="2.5" rx="1" fill="${hw}"/><g fill="#e8b04a" stroke="#7a5a1a" stroke-width=".5"><circle cx="9" cy="12" r="1.8"/><circle cx="13" cy="17" r="1.8"/><circle cx="8" cy="20" r="1.8"/><circle cx="12" cy="24" r="1.8"/></g>`;
  else if(t=='v')g+=`${hb(-9,'#1f1f26')}${hb(0,'#1f1f26')}<rect x="-5" y="8" width="10" height="2.5" rx="1" fill="${hw}"/><g fill="${hw}"><circle cx="9" cy="20" r="1.7"/><circle cx="12" cy="24" r="1.7"/><circle cx="6" cy="25" r="1.7"/></g>`;
- else if(t=='sg')g+=`<path d="M-7 -14C-15 -13 -17 -3 -15 6L-6 17L7 12L5 -5Z" fill="#1f1f26" opacity=".9"/>${hb(-10,hw)}${hb(0,hw)}<rect x="-6" y="9" width="12" height="2.5" rx="1" fill="${hw}"/><rect x="-5" y="14" width="10" height="2.5" rx="1" fill="${hw}"/><g fill="#e8b04a"><circle cx="11" cy="15" r="1.6"/><circle cx="14" cy="20" r="1.6"/><circle cx="9" cy="21" r="1.6"/></g>`;
+ else if(t=='sg')g+=`<rect x="-7" y="-6" width="14" height="6" rx="1.5" fill="#1a1a20"/><rect x="-7" y="7" width="14" height="6" rx="1.5" fill="#1a1a20"/><rect x="-6.5" y="18" width="13" height="6" rx="1" fill="#33343d" stroke="${hw}" stroke-width=".5"/><g fill="#1a1a20"><circle cx="12" cy="7" r="1.6"/><circle cx="13" cy="12" r="1.6"/><circle cx="11" cy="21" r="1.6"/><circle cx="14" cy="17" r="1.6"/></g>`;
  else if(t=='arch')g+=`<path d="M-11 -6C-8 -4 -12 3 -8 6M11 -6C8 -4 12 3 8 6" stroke="#1a1210" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M5 -6L12 0L10 13L5 11Z" fill="#2a1d16"/><rect x="-6" y="8" width="12" height="2.5" rx="1" fill="#3a2418"/><path d="M-4 18L4 18L3 27L-3 27Z" fill="${hw}" stroke="#8a8f99" stroke-width=".5"/>`;
  else g+=`<circle cx="0" cy="-6" r="7" fill="#2a1d16"/><circle cx="0" cy="-6" r="8.8" fill="none" stroke="${t=='clas'?'#2ec4b6':ol}" stroke-width="1.3" opacity=".8"/>${t=='acou'?'<path d="M5 -1C11 0 12 6 8 10C5 9 3 5 5 -1Z" fill="#3a2418"/>':''}<rect x="-8" y="14" width="16" height="4" rx="2" fill="#3a2418"/>`;
  g+='</g><path d="M-2.4 16V-106M-.8 16V-110M.8 16V-110M2.4 16V-106" stroke="#f2f2f2" stroke-width=".6" opacity=".85"/>';return g}
@@ -3736,19 +3750,21 @@ function petVec(sp,st,skin,o){o=o||{};const S=SPC[sp]||SPC[0],uid=++PUID,K=SKINS
  let g=`<svg viewBox="${o.fit?pFitVB(st):'0 0 200 200'}" class="psvg" aria-hidden="true">`;
  if(st==0)return g+pEgg(r,o.p||0,uid)+'</svg>';
  const defs=[],f=v=>(+v).toFixed(1),skc=PSKN[S[2]]||PSKN[1],hc=S[4],leg=st==4,mood=o.mood||(leg?'rock':''),[o1,o2,pk]=K.out||[S[6],S[7],S[8]],
-  pants=pk=='skin'?skc:pk,gcol=K.g||S[12],ot=st==2?(sp%3==0?'tee':'hoodie'):S[5],efc=r==3?'#f5b700':PEFC[S[13]]||'#4f8ff7',
+  pants=pk=='skin'?skc:pk,gcol=K.g||S[12],ot=st==2?(sp%3==0?'tee':'hoodie'):S[5],efc=r==4?'#7d8fff':r==3?'#f5b700':PEFC[S[13]]||'#4f8ff7',
   hat=K.acc=='beanie'?'beanie':st>=3?(r==3&&leg?'crown':S[9]):'',hatc=K.acc=='beanie'?'#e85d75':S[14]||o2,
   eye=K.acc=='shades'?'shades':st>=3?S[10]:st==2&&S[10]=='round'?'round':'',OL=c=>pShade(c,-.45);
- const L=st==1?{hx:100,hy:98,hr:38,gs:.5,gx:101,gy:158,ga:58}:st==2?{hx:100,hy:72,hr:33,gs:.8,gx:95,gy:146,ga:50,ty:104,tb:150,fy:182}:{hx:100,hy:62,hr:31,gs:1,gx:93,gy:140,ga:50,ty:94,tb:148,fy:184};
- if(leg){L.gx=95;L.gy=135;L.ga=38}
+ const L=st==1?{hx:100,hy:98,hr:38,gs:.5,gx:101,gy:158,ga:58}:st==2?{hx:100,hy:72,hr:33,gs:.8,gx:95,gy:146,ga:50,ty:104,tb:150,fy:182}:{hx:100,hy:62,hr:31,gs:1.12,gx:92,gy:139,ga:44,ty:94,tb:148,fy:184},up=S[11]=='up';
+ if(leg){L.gx=94;L.gy=135;L.ga=38}
+ if(up)Object.assign(L,st==1?{gx:134,gy:156,ga:6,gs:.6}:st==2?{gx:134,gy:144,ga:5,gs:.88}:{gx:140,gy:134,ga:5,gs:1.1});
  const{hx,hy,hr}=L,A=L.ga*Math.PI/180,cs=Math.cos(A),sn=Math.sin(A),GP=(x,y)=>[L.gx+L.gs*(x*cs-y*sn),L.gy+L.gs*(x*sn+y*cs)];
  /* 무대 배경 */
  let bg='';
  if(leg){defs.push(`<linearGradient id="sl${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${efc}" stop-opacity="0"/><stop offset=".3" stop-color="${efc}" stop-opacity=".26"/><stop offset="1" stop-color="${efc}" stop-opacity=".06"/></linearGradient>`);
-  bg+=`<path d="M84 -12L116 -12L170 194L30 194Z" fill="url(#sl${uid})"/><ellipse cx="100" cy="189" rx="72" ry="9" fill="${efc}" opacity=".22"/>`;
-  bg+=`<g><rect x="138" y="128" width="36" height="58" rx="4" fill="#26262e" stroke="#101014" stroke-width="2"/><rect x="142" y="140" width="28" height="42" rx="2" fill="#3a3a44"/><path d="M142 147H170M142 154H170M142 161H170M142 168H170M142 175H170" stroke="#2a2a32" stroke-width="1.5"/><rect x="141" y="131" width="30" height="5" rx="1.5" fill="#bfa36a"/><circle cx="146" cy="133.5" r="1.2" fill="#222"/><circle cx="151" cy="133.5" r="1.2" fill="#222"/><circle cx="156" cy="133.5" r="1.2" fill="#222"/></g>`}
- if(r==3&&st>=3||K.spark){defs.push(`<radialGradient id="pa${uid}"><stop offset="0" stop-color="#fff3a0" stop-opacity=".9"/><stop offset=".6" stop-color="#ffcf33" stop-opacity=".25"/><stop offset="1" stop-color="#ffcf33" stop-opacity="0"/></radialGradient>`);bg=`<circle class="paura" cx="100" cy="104" r="94" fill="url(#pa${uid})"/>`+bg;
-  if(r==3&&leg){let ry='';for(let i=0;i<12;i++){const a=i*.5236,x1=100+Math.cos(a)*40,y1=100+Math.sin(a)*40,x2=100+Math.cos(a-.08)*110,y2=100+Math.sin(a-.08)*110,x3=100+Math.cos(a+.08)*110,y3=100+Math.sin(a+.08)*110;ry+=`M${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}L${f(x3)} ${f(y3)}Z`}bg=`<path d="${ry}" fill="#ffd23f" opacity=".22"/>`+bg}}
+  bg+=`<path d="M84 -12L116 -12L170 194L30 194Z" fill="url(#sl${uid})"/><ellipse cx="100" cy="189" rx="72" ry="9" fill="${efc}"  opacity=".22"/>`;
+  if(!up)bg+=`<g><rect x="138" y="128" width="36" height="58" rx="4" fill="#26262e" stroke="#101014" stroke-width="2"/><rect x="142" y="140" width="28" height="42" rx="2" fill="#3a3a44"/><path d="M142 147H170M142 154H170M142 161H170M142 168H170M142 175H170" stroke="#2a2a32" stroke-width="1.5"/><rect x="141" y="131" width="30" height="5" rx="1.5" fill="#bfa36a"/><circle cx="146" cy="133.5" r="1.2" fill="#222"/><circle cx="151" cy="133.5" r="1.2" fill="#222"/><circle cx="156" cy="133.5" r="1.2" fill="#222"/></g>`}
+ if(r>=3&&st>=3||K.spark){const[a1,a2]=r==4?['#e9edff','#7d8fff']:['#fff3a0','#ffcf33'];defs.push(`<radialGradient id="pa${uid}"><stop offset="0" stop-color="${a1}" stop-opacity=".9"/><stop offset=".6" stop-color="${a2}" stop-opacity=".3"/><stop offset="1" stop-color="${a2}" stop-opacity="0"/></radialGradient>`);bg=`<circle class="paura" cx="100" cy="104" r="94" fill="url(#pa${uid})"/>`+bg;
+  if(r==4&&st>=3)bg+=`<path d="M52 12A44 44 0 1 0 96 78A36 36 0 1 1 52 12Z" fill="#fff6c9" stroke="#e8d68a" stroke-width="1.5"/>`;
+  if(r>=3&&leg){let ry='';for(let i=0;i<12;i++){const a=i*.5236,x1=100+Math.cos(a)*40,y1=100+Math.sin(a)*40,x2=100+Math.cos(a-.08)*110,y2=100+Math.sin(a-.08)*110,x3=100+Math.cos(a+.08)*110,y3=100+Math.sin(a+.08)*110;ry+=`M${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}L${f(x3)} ${f(y3)}Z`}bg=`<path d="${ry}" fill="${r==4?'#8ea2ff':'#ffd23f'}" opacity=".22"/>`+bg}}
  else if(r==2&&st>=3){defs.push(`<radialGradient id="pa${uid}"><stop offset="0" stop-color="${efc}" stop-opacity=".42"/><stop offset="1" stop-color="${efc}" stop-opacity="0"/></radialGradient>`);bg=`<circle cx="100" cy="104" r="90" fill="url(#pa${uid})"/>`+bg}
  let b=`<ellipse cx="100" cy="188" rx="${st==1?30:38}" ry="6" fill="#000" opacity=".13"/><g class="pbd">`;
  const TP=st>=2?`M74 ${L.ty+12}Q76 ${L.ty} 100 ${L.ty-1}Q124 ${L.ty} 126 ${L.ty+12}L124 ${L.tb}Q100 ${L.tb+4} 76 ${L.tb}Z`:'';
@@ -3800,20 +3816,20 @@ function petVec(sp,st,skin,o){o=o||{};const S=SPC[sp]||SPC[0],uid=++PUID,K=SKINS
  if(K.acc=='headset')b+=`<path d="M${f(hx-hr*1.02)} ${f(hy+hr*.05)}Q${f(hx-hr*1.12)} ${f(hy-hr*1.38)} ${hx} ${f(hy-hr*1.34)}Q${f(hx+hr*1.12)} ${f(hy-hr*1.38)} ${f(hx+hr*1.02)} ${f(hy+hr*.05)}" stroke="#2a2d36" stroke-width="${f(hr*.14)}" fill="none"/>`+[-1,1].map(s=>`<rect x="${f(hx+s*hr*1.03-hr*.16)}" y="${f(hy-hr*.2)}" width="${f(hr*.32)}" height="${f(hr*.6)}" rx="${f(hr*.12)}" fill="#2a2d36"/><rect x="${f(hx+s*hr*1.03-hr*.07)}" y="${f(hy-hr*.1)}" width="${f(hr*.14)}" height="${f(hr*.4)}" rx="${f(hr*.06)}" fill="${o2}"/>`).join('');
  /* 베이스 · 팔 */
  b+=`<g transform="translate(${f(L.gx)} ${f(L.gy)}) rotate(${L.ga}) scale(${L.gs})">${pGuitar(S[11],gcol,uid,defs)}</g>`;
- const[s1x,s1y]=st==1?[80,142]:[77,L.ty+10],[s2x,s2y]=st==1?[120,142]:[123,L.ty+10],[h1x,h1y]=GP(7,leg?6:4),[h2x,h2y]=GP(0,st==1?-48:leg?-66:-60),aw=st==1?9:st==2?10:11,arm=(x1,y1,cx,cy,x2,y2,c)=>`<path d="M${f(x1)} ${f(y1)}Q${f(cx)} ${f(cy)} ${f(x2)} ${f(y2)}" stroke="${OL(c)}" stroke-width="${aw+3}" fill="none" stroke-linecap="round"/><path d="M${f(x1)} ${f(y1)}Q${f(cx)} ${f(cy)} ${f(x2)} ${f(y2)}" stroke="${c}" stroke-width="${aw}" fill="none" stroke-linecap="round"/>`,hand=(x,y)=>`<circle cx="${f(x)}" cy="${f(y)}" r="${f(aw*.55)}" fill="${skc}" stroke="${OL(skc)}" stroke-width="1.6"/>`;
+ const[s1x,s1y]=st==1?[80,142]:[77,L.ty+10],[s2x,s2y]=st==1?[120,142]:[123,L.ty+10],[h1x,h1y]=up?GP(-3,-12):GP(7,leg?6:4),[h2x,h2y]=GP(0,up?-52:st==1?-48:leg?-66:-60),aw=st==1?9:st==2?10:11,arm=(x1,y1,cx,cy,x2,y2,c)=>`<path d="M${f(x1)} ${f(y1)}Q${f(cx)} ${f(cy)} ${f(x2)} ${f(y2)}" stroke="${OL(c)}" stroke-width="${aw+3}" fill="none" stroke-linecap="round"/><path d="M${f(x1)} ${f(y1)}Q${f(cx)} ${f(cy)} ${f(x2)} ${f(y2)}" stroke="${c}" stroke-width="${aw}" fill="none" stroke-linecap="round"/>`,hand=(x,y)=>`<circle cx="${f(x)}" cy="${f(y)}" r="${f(aw*.55)}" fill="${skc}" stroke="${OL(skc)}" stroke-width="1.6"/>`;
  b+=arm(s2x,s2y,s2x+14,s2y+16,h2x,h2y,sleeve)+hand(h2x,h2y);
  b+=`<g class="pstr" style="transform-origin:${s1x}px ${s1y}px">${arm(s1x,s1y,s1x-9,h1y-4,h1x,h1y,sleeve)}${hand(h1x,h1y)}</g>`;
  if(K.acc=='pedal')b+=`<g><rect x="30" y="173" width="46" height="14" rx="3" fill="#2a2d36"/>${[['#ff9f1c',33],['#3a86ff',48],['#2ec4b6',63]].map(([c,x])=>`<rect x="${x}" y="174.5" width="11" height="10" rx="2" fill="${c}" stroke="#1a1c22" stroke-width="1"/><circle cx="${x+5.5}" cy="177.5" r="1.3" fill="#1a1c22"/><circle cx="${x+5.5}" cy="182" r="1.6" fill="#d9dde3"/>`).join('')}</g>`;
  b+='</g>';
  let fx='';
  if(leg)[[26,56,10],[172,34,9],[180,110,8],[22,122,8],[52,20,7],[150,14,8]].forEach(([x,y,s],i)=>{fx+=`<g class="pspk" style="animation-delay:${i*.3}s">${pFx(S[13],x,y,s,efc)}</g>`});
- if(r==3&&st>=3||K.spark)[[34,70],[166,60],[170,150],[30,146]].forEach(([x,y],i)=>{fx+=`<g class="pspk" style="animation-delay:${i*.35}s">${pStar(x,y,6,'#fff6b0')}</g>`});
+ if(r>=3&&st>=3||K.spark)[[34,70],[166,60],[170,150],[30,146]].forEach(([x,y],i)=>{fx+=`<g class="pspk" style="animation-delay:${i*.35}s">${pStar(x,y,6,r==4?'#c9d4ff':'#fff6b0')}</g>`});
  return g+(defs.length?`<defs>${defs.join('')}</defs>`:'')+bg+b+fx+'</svg>'}
 
 /* ===== 픽셀(도트) 베이시스트: 48×48 칸에 직접 찍어요 ===== */
 const PXO='#2a2230';
 function pMix(a,b,t){const A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16),m=(s)=>Math.round(((A>>s)&255)*(1-t)+((B>>s)&255)*t);return '#'+((1<<24)+(m(16)<<16)+(m(8)<<8)+m(0)).toString(16).slice(1)}
-const PXFX={note:['..##.','..#.#','..#..','###..','##...'],fire:['..#..','.##..','.#y#.','#yyy#','.###.'],bolt:['..##','.##.','####','.##.','##..'],star:['..#..','.###.','#####','.###.','.#.#.'],
+const PXFX={moon:['.yy..','yy...','yy...','yyy.y','.yyy.'],note:['..##.','..#.#','..#..','###..','##...'],fire:['..#..','.##..','.#y#.','#yyy#','.###.'],bolt:['..##','.##.','####','.##.','##..'],star:['..#..','.###.','#####','.###.','.#.#.'],
  heart:['.#.#.','#####','#####','.###.','..#..'],petal:['.#.','#y#','.#.'],bubble:['.##.','#w.#','#..#','.##.'],spark:['..#..','..#..','##y##','..#..','..#..']};
 let PXC=new Map();
 function petPix(sp,st,skin,o){o=o||{};const key=[sp,st,skin,o.mood||'',o.fit?1:0,st==0?Math.floor((o.p||0)*10):0].join('|');if(PXC.has(key))return PXC.get(key);
@@ -3835,7 +3851,7 @@ function pxDraw(sp,st,skin,o){const S=SPC[sp]||SPC[0],K=SKINS[skin]||SKINS.base,
   if(p>.5)M(['#','.#','#.','.#'],24,24,{'#':'#5b4a33'});if(p>.75)M(['..#','.#.','#..'],28,33,{'#':'#5b4a33'});if(p>.9)M(['#..','.#.','..#'],18,34,{'#':'#5b4a33'});
   outline(buf,PXO);const vb=o.fit?fitVB(buf,3):`0 0 ${W} ${H}`;
   return svgOpen(vb)+`<ellipse cx="24" cy="44.2" rx="8" ry="1.6" fill="#000" opacity=".14"/>`+runs(buf,'pegg'+(p>.75?' near':''),' style="transform-origin:24px 44px"')+'</svg>'}
- const skc=PSKN[S[2]]||PSKN[1],hc=S[4],[o1,o2,pk]=K.out||[S[6],S[7],S[8]],pants=pk=='skin'?skc:pk,gcol=K.g||S[12],ot=st==2?(sp%3==0?'tee':'hoodie'):S[5],efc=r==3?'#f5b700':PEFC[S[13]]||'#4f8ff7',
+ const skc=PSKN[S[2]]||PSKN[1],hc=S[4],[o1,o2,pk]=K.out||[S[6],S[7],S[8]],pants=pk=='skin'?skc:pk,gcol=K.g||S[12],ot=st==2?(sp%3==0?'tee':'hoodie'):S[5],efc=r==4?'#7d8fff':r==3?'#f5b700':PEFC[S[13]]||'#4f8ff7',
   hat=K.acc=='beanie'?'beanie':st>=3?(r==3&&st==4?'crown':S[9]):'',hatc=K.acc=='beanie'?'#e85d75':S[14]||o2,eye=K.acc=='shades'?'shades':st>=3?S[10]:st==2&&S[10]=='round'?'round':'',leg=st==4,bb=st==1,tn=st==2,
   cx=24,L=bb?{hy:31,rx:7,ry:6.4}:tn?{hy:21,rx:7.2,ry:6.8,ty:28,tb:36,fy:43,tw:5}:{hy:18.6,rx:7.6,ry:7.2,ty:26,tb:36,fy:43,tw:6},
   hy=L.hy,top=Math.round(hy-L.ry),xl=Math.floor(cx-L.rx),xr=Math.ceil(cx+L.rx)-1,fh=Math.round(hy-2),ey=Math.round(hy+.6),light=pShade(hc,.42),sleeve=ot=='tank'?skc:ot=='vest'?o2:o1,shoe=pk=='skin'?'#7a2b2b':'#2b2b33';
@@ -3908,35 +3924,38 @@ function pxDraw(sp,st,skin,o){const S=SPC[sp]||SPC[0],K=SKINS[skin]||SKINS.base,
  if(eye=='star'){ex.forEach(x=>{[[0,-1],[-1,0],[0,0],[1,0],[0,1]].forEach(([a,b])=>P(x+a,ey+b,'#ffd23f'));P(x,ey+2,'#ffd23f')});eyesO=[];eyesC=[]}
  if(K.acc=='headset'){R(xl,top-1,xr-xl+1,1,'#2a2d36');R(xl-1,ey-1,2,3,'#2a2d36');R(xr,ey-1,2,3,'#2a2d36');P(xl-1,ey,o2);P(xr+1,ey,o2)}
  /* 베이스 */
- const G=new Array(W*H).fill(null),GP=(x,y,c)=>{x=Math.round(x);y=Math.round(y);if(c&&x>=0&&y>=0&&x<W&&y<H)G[y*W+x]=c},t=S[11],burst=gcol.startsWith('burst:'),[gc1,gc2]=burst?gcol.split(':').slice(1):[gcol,pShade(gcol,-.42)],ac=t=='acou'||t=='clas'||t=='arch',maple=t=='strat'||t=='tele',
-  g=bb?{b:[21.5,40.6,2.9,2.6],u:[23.5,38.6,2.1,1.9],n:[24,38,29,33],h:[29,31]}:tn?{b:[21,35.4,3.9,3.6],u:[23.4,32.8,2.9,2.7],n:[24,31,34,21],h:[34,17]}:{b:[20.6,34.6,4.6,4.3],u:[23.4,31.6,3.4,3.1],n:[24,30,35,19],h:[35,15]},
+ const G=new Array(W*H).fill(null),GP=(x,y,c)=>{x=Math.round(x);y=Math.round(y);if(c&&x>=0&&y>=0&&x<W&&y<H)G[y*W+x]=c},t=S[11],up=t=='up',burst=gcol.startsWith('burst:'),[gc1,gc2]=burst?gcol.split(':').slice(1):[gcol,pShade(gcol,-.42)],ac=up||t=='acou'||t=='clas'||t=='arch',maple=t=='strat'||t=='tele',
+  g=up?(bb?{b:[32.5,40.4,2.9,3],u:[32.5,37,2.1,2],n:[32,35,32,27],h:[32,25]}:tn?{b:[33.5,38.4,3.9,4],u:[33.5,33,2.9,2.8],n:[33,31,33,18],h:[33,14]}:{b:[34.5,38,4.6,4.7],u:[34.5,31.6,3.4,3.3],n:[34,29,34,12],h:[34,8]}):bb?{b:[21.5,40.6,2.9,2.6],u:[23.5,38.6,2.1,1.9],n:[24,38,29,33],h:[29,31]}:tn?{b:[21,35.4,3.9,3.6],u:[23.4,32.8,2.9,2.7],n:[24,31,34,21],h:[34,17]}:{b:[20.6,34.6,4.6,4.3],u:[23.4,31.6,3.4,3.1],n:[24,30,36,18],h:[36,14]},
   gs=ac?1:.88;
  const fb=maple?'#d9a066':'#4a2c1a';Ln(g.n[0],g.n[1],g.n[2],g.n[3],fb,1,GP);Ln(g.n[0]+1,g.n[1],g.n[2]+1,g.n[3],pShade(fb,-.15),1,GP);
  const hsC=maple?'#d9a066':t=='v'?gc1:ac?'#8a5a32':'#24201e';R2(g.h[0],g.h[1],bb?2:3,bb?2:4,hsC);if(!bb){GP(g.h[0]-1,g.h[1],'#d9dde3');GP(g.h[0]-1,g.h[1]+2,'#d9dde3');GP(g.h[0]+3,g.h[1]+1,'#d9dde3');GP(g.h[0]+3,g.h[1]+3,'#d9dde3')}
  function R2(x,y,w,h,c){for(let j=0;j<h;j++)for(let i=0;i<w;i++)GP(x+i,y+j,c)}
  const BM=new Array(W*H).fill(false),BP=(x,y)=>{x=Math.round(x);y=Math.round(y);if(x>=0&&y>=0&&x<W&&y<H)BM[y*W+x]=true};
  if(t=='v'){Ln(g.u[0]+.5,g.u[1]-.5,g.b[0]-g.b[2]+.5,g.b[1]-.5,1,2,BP);Ln(g.u[0]+.5,g.u[1]-.5,g.b[0]+.5,g.b[1]+g.b[3]-.5,1,2,BP)}
- else{E(g.b[0],g.b[1],g.b[2]*gs,g.b[3]*gs,1,null,BP);E(g.u[0],g.u[1],g.u[2]*gs,g.u[3]*gs,1,null,BP);if(t=='sg'){BP(g.u[0]+g.u[2]*gs,g.u[1]-g.u[3]*gs);BP(g.u[0]-g.u[2]*gs+1,g.u[1]-g.u[3]*gs-1)}}
+ else{E(g.b[0],g.b[1],g.b[2]*gs,g.b[3]*gs,1,null,BP);E(g.u[0],g.u[1],g.u[2]*gs,g.u[3]*gs,1,null,BP);if(!bb&&!ac&&t!='lp'){const n=t=='sg'?5:4;for(let i=0;i<n;i++)for(let k=0;k<2;k++)BP(g.u[0]-3+k+i*.5,g.u[1]-1-i);for(let i=0;i<2;i++)for(let k=0;k<2;k++)BP(g.u[0]+3+k,g.u[1]+1-i)}}
  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(BM[y*W+x]){const edge=[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>!BM[(y+dy)*W+x+dx]);GP(x,y,edge?gc2:gc1)}
  const[bx,by]=[Math.round(g.b[0]+.5),Math.round(g.b[1])],[ux,uy]=[Math.round(g.u[0]),Math.round(g.u[1])];
  if(t=='acou'||t=='clas'){GP(ux-1,uy+1,'#2a1d16');GP(ux,uy+1,'#2a1d16');GP(ux-1,uy+2,'#2a1d16');GP(ux,uy+2,'#2a1d16');if(!bb)GP(bx-1,by+2,'#3a2418')}
+ else if(up){if(!bb)[[bx-3,by-2],[bx-3,by-1],[bx+1,by-2],[bx+1,by-1]].forEach(([x,y])=>GP(x,y,'#1a1210'));R2(bx-1,by-6,1,5,'#2a1a12');R2(bx-1,by+1,1,2,'#1f1512');GP(bx-1,44,'#8a8f99')}
  else if(t=='arch'){GP(bx-3,by-1,'#1a1210');GP(bx-3,by,'#1a1210');GP(bx+1,by-2,'#1a1210');GP(bx+1,by-1,'#1a1210')}
  else if(!bb){const pg=t=='strat'||t=='tele'?'#f6f3ea':'#1f1f26';GP(bx,by-1,pg);GP(bx+1,by-1,pg);GP(bx,by,pg);if(t!='v'){GP(bx-1,by,pg);GP(bx-1,by+1,pg)}GP(ux-1,uy+1,'#d9dde3');GP(ux,uy+2,'#d9dde3');if(t=='lp')GP(bx+1,by+2,'#e8b04a')}
  for(let i=0;i<W*H;i++)if(G[i])buf[i]=G[i];
  /* 팔 · 손 */
- if(bb){Ln(20,38,21,39,o1,2);R(21,40,2,2,skc);Ln(28,37,27,36,o1,2);R(26,35,2,2,skc)}
+ if(up){const[a,b,c,d]=bb?[[27,38],[30,37],[29,36],[31,30]]:tn?[[20,30],[30,33],[29,29],[32,24]]:[[19,28],[30,31],[29,27],[33,21]];Ln(a[0],a[1],b[0],b[1],bb?o1:sleeve,2);R(b[0]+1,b[1],2,2,skc);Ln(c[0],c[1],d[0]-1,d[1]+1,bb?o1:sleeve,2);R(d[0],d[1],2,2,skc)}
+ else if(bb){Ln(20,38,21,39,o1,2);R(21,40,2,2,skc);Ln(28,37,27,36,o1,2);R(26,35,2,2,skc)}
  else if(tn){Ln(19,29,20,32,sleeve,2);R(21,33,2,2,skc);Ln(28,29,29,27,sleeve,2);R(29,25,2,2,skc)}
  else{Ln(18,27,20,31,sleeve,2);R(21,32,2,2,skc);Ln(29,27,30,25,sleeve,2);R(30,23,2,2,skc)}
  if(K.acc=='pedal'){R(5,41,13,4,'#2a2d36');[['#ff9f1c',6],['#3a86ff',10],['#2ec4b6',14]].forEach(([c,x])=>{R(x,41,3,3,c);P(x+1,42,'#d9dde3')})}
  outline(buf,PXO);
  /* 앰프 · 무대 · 효과 */
  const AMP=new Array(W*H).fill(null);
- if(leg){const A=(x,y,w,h,c)=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(x+i<W&&y+j<H)AMP[(y+j)*W+x+i]=c};A(38,32,8,12,'#26262e');A(39,35,6,8,'#3a3a44');[37,39,41].forEach(y=>A(39,y,6,1,'#2a2a32'));A(39,33,6,1,'#bfa36a');outline(AMP,'#101014');
+ if(leg){const A=(x,y,w,h,c)=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(x+i<W&&y+j<H)AMP[(y+j)*W+x+i]=c};if(!up){A(38,32,8,12,'#26262e');A(39,35,6,8,'#3a3a44');[37,39,41].forEach(y=>A(39,y,6,1,'#2a2a32'));A(39,33,6,1,'#bfa36a')}outline(AMP,'#101014');
   defs+=`<linearGradient id="pxl${sp}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${efc}" stop-opacity="0"/><stop offset=".3" stop-color="${efc}" stop-opacity=".26"/><stop offset="1" stop-color="${efc}" stop-opacity=".06"/></linearGradient>`;
   bg+=`<path d="M20 -2L28 -2L45 48L3 48Z" fill="url(#pxl${sp})" shape-rendering="auto"/><ellipse cx="24" cy="45" rx="19" ry="2.4" fill="${efc}" opacity=".22" shape-rendering="auto"/>`;
   [[2,7],[41,4],[42,22],[1,25],[9,1],[33,0]].forEach(([x,y],i)=>{const m=PXFX[S[13]]||PXFX.spark,F=new Array(W*H).fill(null);M(m,x,y,{'#':efc,y:'#ffe066',w:'#ffffff'},(X,Y,c)=>{if(X>=0&&Y>=0&&X<W&&Y<H)F[Y*W+X]=c});fx+=runs(F,'pspk',` style="animation-delay:${i*.3}s"`)})}
- if(r==3&&st>=3||K.spark){defs+=`<radialGradient id="pxa${sp}g"><stop offset="0" stop-color="#fff3a0" stop-opacity=".9"/><stop offset=".6" stop-color="#ffcf33" stop-opacity=".25"/><stop offset="1" stop-color="#ffcf33" stop-opacity="0"/></radialGradient>`;bg=`<circle class="paura" cx="24" cy="26" r="23" fill="url(#pxa${sp}g)" shape-rendering="auto"/>`+bg;
-  [[5,14],[41,12],[42,36],[4,36]].forEach(([x,y],i)=>{const F=new Array(W*H).fill(null);M(PXFX.spark,x,y,{'#':'#fff2a0',y:'#ffffff'},(X,Y,c)=>{if(X>=0&&Y>=0&&X<W&&Y<H)F[Y*W+X]=c});fx+=runs(F,'pspk',` style="animation-delay:${i*.35}s"`)})}
+ if(r>=3&&st>=3||K.spark){defs+=`<radialGradient id="pxa${sp}g"><stop offset="0" stop-color="${r==4?'#e9edff':'#fff3a0'}" stop-opacity=".9"/><stop offset=".6" stop-color="${r==4?'#7d8fff':'#ffcf33'}" stop-opacity=".3"/><stop offset="1" stop-color="${r==4?'#7d8fff':'#ffcf33'}" stop-opacity="0"/></radialGradient>`;bg=`<circle class="paura" cx="24" cy="26" r="23" fill="url(#pxa${sp}g)" shape-rendering="auto"/>`+bg;
+  if(r==4&&st>=3){const F=new Array(W*H).fill(null);E(13,12,10,10,'#fff6c9',(x,y)=>(x+.5-17)**2+(y+.5-9)**2>64,(x,y,c)=>{if(x>=0&&y>=0&&x<W&&y<H)F[y*W+x]=c});bg+=runs(F)}
+  [[5,14],[41,12],[42,36],[4,36]].forEach(([x,y],i)=>{const F=new Array(W*H).fill(null);M(PXFX.spark,x,y,{'#':r==4?'#c9d4ff':'#fff2a0',y:'#ffffff'},(X,Y,c)=>{if(X>=0&&Y>=0&&X<W&&Y<H)F[Y*W+X]=c});fx+=runs(F,'pspk',` style="animation-delay:${i*.35}s"`)})}
  else if(r==2&&st>=3){defs+=`<radialGradient id="pxa${sp}h"><stop offset="0" stop-color="${efc}" stop-opacity=".42"/><stop offset="1" stop-color="${efc}" stop-opacity="0"/></radialGradient>`;bg=`<circle cx="24" cy="26" r="22" fill="url(#pxa${sp}h)" shape-rendering="auto"/>`+bg}
  const vb=o.fit?(leg?`0 0 ${W} ${H}`:fitVB(buf,2)):`0 0 ${W} ${H}`;
  const er=(a,c)=>a.map(([x,y,cc])=>`<rect x="${x}" y="${y}" width="1" height="1" fill="${cc||c}"/>`).join('');
@@ -3996,7 +4015,7 @@ let pPend=[];
 function pEvolve(c,s){if(s>=1)PET.dex[c.sp]=1;pPend.push([c.id,s]);pSave(true);pSay(s==1?'알이 깨졌어요!':jo(PSTG[s],'이','가')+' 됐어요!',3000)}
 function pShowPend(){if(!pPend.length||!$('#petModal').hidden)return;const [id,s]=pPend.shift(),c=PET.pets.find(x=>x.id==id);if(!c)return;const sp=SPC[c.sp],nm=c.nick||sp[0];
  const msg=s==1?`알이 깨지고 ${jo(sp[0],'이','가')} 태어났어요!`:s==4?`${jo(nm,'이','가')} 드디어 개쩌는 베이시스트가 됐어요! 정말 오래 같이 연습했네요.`:`${jo(nm,'이','가')} ${jo(PSTG[s],'이','가')} 됐어요.`;
- pModal(`<div class="pmv${s==1&&c.r?' prr'+c.r:''}">${petSVG(c.sp,s,c.skin,{mood:'happy'})}</div><b${s==1&&c.r?` style="color:${PRC[c.r]}"`:''}>${s==1?['짜잔! 태어났어요','레어 베이시스트가 나왔어요!','영웅 베이시스트 등장!','0.01%의 전설이 태어났어요!!'][c.r]:s==4?'개쩌는 베이시스트 등극!':jo(PSTG[s],'으로','로')+' 자랐어요'}</b><p>${esc(msg)}<br><span class="prar" style="background:${PRC[c.r]}">${PRN[c.r]}</span> ${esc(sp[0])}</p><button class="p" data-pm="ok">좋아요</button>`,true)}
+ pModal(`<div class="pmv${s==1&&c.r?' prr'+c.r:''}">${petSVG(c.sp,s,c.skin,{mood:'happy'})}</div><b${s==1&&c.r?` style="color:${PRC[c.r]}"`:''}>${s==1?['짜잔! 태어났어요','레어 베이시스트가 나왔어요!','영웅 베이시스트 등장!','0.01%의 전설이 태어났어요!!','SSR '+sp[0]+' 강림!!'][c.r]:s==4?'개쩌는 베이시스트 등극!':jo(PSTG[s],'으로','로')+' 자랐어요'}</b><p>${esc(msg)}<br><span class="prar" style="background:${PRC[c.r]}">${PRN[c.r]}</span> ${esc(sp[0])}</p><button class="p" data-pm="ok">좋아요</button>`,true)}
 function pModal(h,fan){const m=$('#petModal');m.innerHTML=`<div class="pmbox" role="dialog" aria-modal="true">${h}</div>`;m.hidden=false;document.documentElement.classList.add('gnoscroll');setTimeout(()=>{const b=m.querySelector('button');if(b)b.focus()},40);
  if(fan&&AC&&AC.state=='running')try{const t=AC.currentTime+.05;[72,76,79,84].forEach((n,i)=>piano(n,t+i*.11,i==3?1.2:.35,.55))}catch(e){}}
 function pModalClose(){$('#petModal').hidden=true;document.documentElement.classList.remove('gnoscroll');if(pPend.length)setTimeout(()=>{try{if(S[curTab].id=='timer')pShowPend()}catch(e){}},350)}
@@ -4015,11 +4034,11 @@ function pEnsure(){let ch=false;QS.forEach(q=>{if(!PL.items.includes(q[2])){PL.i
 function pGo(k){const q=QS.find(x=>x[0]==k);if(!q)return;pEnsure();plCur=q[2];tkSwitch(plCur);plRender();tkDraw();const p=$('.tkp');if(p)p.scrollIntoView({behavior:'smooth',block:'center'});pSay(q[2]+' 항목으로 바꿨어요. 시작을 눌러요!',3000)}
 function pSight(k){const i=TABI('sight');if(i<0)return;show(i);const b=document.querySelector('#sgm button[data-m="'+{chord:'c',mel:'m',rhy:'r'}[k]+'"]');if(b)b.click();pAct=Date.now()}
 /* 알 뽑기 */
-function pRoll(){const x=Math.random()*100;return x<.01?3:x<10.01?2:x<30.01?1:0}
+function pRoll(){const x=Math.random()*100;return x<.01?4:x<.02?3:x<10.02?2:x<30.02?1:0}
 function pDRender(){const fr=PET.free!=pMonth(),eggs=PET.pets.filter(x=>pStage(x)==0).length;
  $('#petD').innerHTML=`<div class="pdraw"><div class="pdeg">${petSVG(0,0,'base',{p:0}).replace('class="psvg"','class="psvg pthumb"')}</div><div class="pdb"><button class="p" id="pFree"${fr?'':' disabled'}>${fr?'이번 달 무료 뽑기':'무료 뽑기는 다음 달에'}</button><button class="sc2" id="pBuy"${PET.coin>=EGGP?'':' disabled'}>♪ ${EGGP}으로 알 사기</button><small>가진 음표 ♪ ${PET.coin} · 보관 중인 알 ${eggs}개</small></div></div>
- <div class="podw"><table class="podds"><tr><th>등급</th><th>확률</th><th>종류</th><th>자라는 시간</th></tr>${[3,2,1,0].map(r=>`<tr><td><span class="prar" style="background:${PRC[r]}">${PRN[r]}</span></td><td>${['69.99%','20%','10%','0.01%'][r]}</td><td>${SPC.filter(s=>s[1]==r).length}명</td><td>×${PRM[r]}</td></tr>`).join('')}</table></div>
- <p class="mnote">한 달에 한 번 무료로 뽑고, 퀘스트로 모은 음표로 알을 더 살 수 있어요. 알은 모두 똑같이 생겨서 태어나야 등급을 알 수 있어요. 등급이 높을수록 다 자랄 때까지 연습 시간이 더 걸려요 (노말 6시간 30분 · 레어 9시간 45분 · 영웅 13시간 · 희귀 19시간 30분).</p>`;
+ <div class="podw"><table class="podds"><tr><th>등급</th><th>확률</th><th>종류</th><th>자라는 시간</th></tr>${[4,3,2,1,0].map(r=>`<tr><td><span class="prar" style="background:${PRC[r]}">${PRN[r]}</span></td><td>${['69.98%','20%','10%','0.01%','0.01%'][r]}</td><td>${SPC.filter(s=>s[1]==r).length}명</td><td>×${PRM[r]}</td></tr>`).join('')}</table></div>
+ <p class="mnote">한 달에 한 번 무료로 뽑고, 퀘스트로 모은 음표로 알을 더 살 수 있어요. 알은 모두 똑같이 생겨서 태어나야 등급을 알 수 있어요. 등급이 높을수록 다 자랄 때까지 연습 시간이 더 걸려요 (노말 6시간 30분 · 레어 9시간 45분 · 영웅 13시간 · 희귀·SSR 19시간 30분).</p>`;
  $('#pFree').onclick=()=>pDraw(true);$('#pBuy').onclick=()=>pDraw(false)}
 function pDraw(free){try{ac()}catch(e){}if(free){if(PET.free==pMonth())return;PET.free=pMonth()}else{if(PET.coin<EGGP)return;PET.coin-=EGGP}
  const r=pRoll(),pool=SPC.map((s,i)=>i).filter(i=>SPC[i][1]==r),e=pNew(pool[Math.floor(Math.random()*pool.length)],r);PET.pets.push(e);pSave(true);
@@ -4036,8 +4055,8 @@ function pMRender(){const c=pCur(),st=pStage(c),art=PET.art=='vec'?'vec':'pix';
  $('#petM').innerHTML=h;const nb=$('#pNickB');if(nb)nb.onclick=()=>{c.nick=($('#pNick').value||'').trim().slice(0,12);pSave(true);pSvgKey='';pLive();pMRender()}}
 function pSkin(k){const c=pCur(),v=SKINS[k];if(!v||pStage(c)<1)return;if(!c.own.includes(k)){if(PET.coin<v.p){pSay('음표가 '+(v.p-PET.coin)+'개 더 필요해요');return}PET.coin-=v.p;c.own.push(k);pCoinFx(0,v.n+' 스킨을 샀어요!')}c.skin=k;pSave(true);pSvgKey='';pLive();pMRender()}
 /* 도감 */
-function pBRender(){const cnt=[0,0,0,0],tot=[0,0,0,0];SPC.forEach((s,i)=>{tot[s[1]]++;if(PET.dex[i])cnt[s[1]]++});
- $('#petB').innerHTML=`<div class="pbsum">${[3,2,1,0].map(r=>`<span><i style="background:${PRC[r]}"></i>${PRN[r]} ${cnt[r]}/${tot[r]}</span>`).join('')}</div><div class="pdex">${SPC.map((s,i)=>PET.dex[i]?`<div class="pdx" style="--rc:${PRC[s[1]]}"><span class="pth">${petSVG(i,3,'base',{fit:1}).replace('class="psvg"','class="psvg pthumb"')}</span><b>${esc(s[0].replace(/ 베이시스트$/,''))}</b></div>`:`<div class="pdx no" style="--rc:${PRC[s[1]]}"><span class="pq2">?</span><b>${i+1}</b></div>`).join('')}</div><p class="mnote">알에서 태어난 베이시스트가 도감에 올라가요. 모두 50명이에요. 실제 인물이 아니라 장르와 스타일로 만든 캐릭터예요.</p>`}
+function pBRender(){const cnt=[0,0,0,0,0],tot=[0,0,0,0,0];SPC.forEach((s,i)=>{tot[s[1]]++;if(PET.dex[i])cnt[s[1]]++});
+ $('#petB').innerHTML=`<div class="pbsum">${[4,3,2,1,0].map(r=>`<span><i style="background:${PRC[r]}"></i>${PRN[r]} ${cnt[r]}/${tot[r]}</span>`).join('')}</div><div class="pdex">${SPC.map((s,i)=>PET.dex[i]?`<div class="pdx" style="--rc:${PRC[s[1]]}"><span class="pth">${petSVG(i,3,'base',{fit:1}).replace('class="psvg"','class="psvg pthumb"')}</span><b>${esc(s[0].replace(/ 베이시스트$/,''))}</b></div>`:`<div class="pdx no" style="--rc:${PRC[s[1]]}"><span class="pq2">?</span><b>${i+1}</b></div>`).join('')}</div><p class="mnote">알에서 태어난 베이시스트가 도감에 올라가요. 모두 ${SPC.length}명이에요. 장르와 스타일로 만든 캐릭터예요.</p>`}
 function pTabSet(v){pTab=v;$$('#petSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));[['q','#petQ'],['d','#petD'],['m','#petM'],['b','#petB'],['r','#petR']].forEach(([k,id])=>$(id).hidden=k!=v);
  if(v=='q')pQRender();else if(v=='d')pDRender();else if(v=='m')pMRender();else if(v=='r'){pDel='';pRRender('')}else pBRender()}
 function petInit(){pLoad();const idle=Date.now()-(PET.last||Date.now());pEnsure();setTimeout(pEnsure,15000);document.body.appendChild($('#petModal'));
@@ -4153,7 +4172,7 @@ function pParse(txt){const m=String(txt||'').match(/BP1\.([A-Za-z0-9_-]{10,3000}
  let j,o;try{j=pB64d(m[1])}catch(e){return{err:'코드가 깨졌어요. 다시 복사해 주세요.'}}if(pHash(j)!==m[2])return{err:'코드가 바뀌었거나 잘렸어요. 친구에게 다시 받아 주세요.'};try{o=JSON.parse(j)}catch(e){return{err:'코드를 읽지 못했어요.'}}
  if(!o||typeof o.i!='string'||!/^[a-z0-9]{6,24}$/.test(o.i)||typeof o.w!='string'||!/^\d{4}-\d\d-\d\d$/.test(o.w))return{err:'이 앱의 기록 코드가 아니에요.'};
  const N=(v,mx)=>Math.max(0,Math.min(mx,Math.round(+v)||0)),p=Array.isArray(o.p)?o.p:[0,0,'base'];
- return{c:{i:o.i,n:String(o.n||'').trim().slice(0,12)||'친구',w:o.w,s:N(o.s,7*86400),t:N(o.t,1e8),k:N(o.k,9999),p:[N(p[0],49),N(p[1],4),typeof p[2]=='string'&&SKINS.hasOwnProperty(p[2])?p[2]:'base'],x:N(o.x,50),u:N(o.u,9e15)}}}
+ return{c:{i:o.i,n:String(o.n||'').trim().slice(0,12)||'친구',w:o.w,s:N(o.s,7*86400),t:N(o.t,1e8),k:N(o.k,9999),p:[N(p[0],SPC.length-1),N(p[1],4),typeof p[2]=='string'&&SKINS.hasOwnProperty(p[2])?p[2]:'base'],x:N(o.x,SPC.length),u:N(o.u,9e15)}}}
 function pImport(txt){const r=pParse(txt);if(r.err)return{ok:false,msg:r.err};const c=r.c;if(c.i==PET.me.id)return{ok:false,msg:'내 코드예요. 친구가 보낸 코드를 넣어 주세요.'};
  const old=PET.fr[c.i];if(old&&old.u>c.u)return{ok:false,msg:c.n+'님의 더 새 기록이 이미 있어요.'};if(!old&&Object.keys(PET.fr).length>=50)return{ok:false,msg:'친구는 50명까지 넣을 수 있어요.'};
  PET.fr[c.i]=c;pSave(true);return{ok:true,msg:old?c.n+'님 기록을 새로 바꿨어요.':c.n+'님을 순위에 넣었어요.'}}
@@ -4252,7 +4271,7 @@ const acFcOn=()=>!!(ACS.u&&acAvail()&&plKind=='fb');
 const fRef=uid=>ADB().collection('pub').doc(uid),fcRef=c=>ADB().collection('fcodes').doc(c);
 async function acFcMake(){if(!ACS.u||ACF.making)return;ACF.making=true;try{const uid=ACS.u.uid;for(let k=0;k<6;k++){const c=acCode(),x=await fcRef(c).get();if(x.exists)continue;await fcRef(c).set({uid});await uRef(uid).update({fc:c});ACF.fc=c;if(ACS.prof)ACS.prof.fc=c;pRRefresh();return c}throw{code:'ac/code'}}finally{ACF.making=false}}
 function acCardClean(o){if(!o||typeof o!='object'||typeof o.i!='string'||!/^[a-z0-9]{6,24}$/.test(o.i)||typeof o.w!='string'||!/^\d{4}-\d\d-\d\d$/.test(o.w))return null;const N=(v,mx)=>Math.max(0,Math.min(mx,Math.round(+v)||0)),p=Array.isArray(o.p)?o.p:[0,0,'base'];
- return{i:o.i,n:String(o.n||'').trim().slice(0,12)||'친구',w:o.w,s:N(o.s,7*86400),t:N(o.t,1e8),k:N(o.k,9999),p:[N(p[0],49),N(p[1],4),typeof p[2]=='string'&&SKINS.hasOwnProperty(p[2])?p[2]:'base'],x:N(o.x,50),u:N(o.u,9e15)}}
+ return{i:o.i,n:String(o.n||'').trim().slice(0,12)||'친구',w:o.w,s:N(o.s,7*86400),t:N(o.t,1e8),k:N(o.k,9999),p:[N(p[0],SPC.length-1),N(p[1],4),typeof p[2]=='string'&&SKINS.hasOwnProperty(p[2])?p[2]:'base'],x:N(o.x,SPC.length),u:N(o.u,9e15)}}
 function pRRefresh(){try{const R=$('#petR');if(!R||!R.offsetParent)return;const a=document.activeElement;if(a&&R.contains(a)&&a.tagName=='INPUT')return;if(typeof pRen!='undefined'&&pRen)return;pRRender()}catch(e){}}
 function acFriendsOn(uid){acFriendsOff();ACF.uid=uid;
  ACF.fu=ADB().collection('friends').where('us','array-contains',uid).onSnapshot(q=>{if(ACF.uid!=uid)return;const ids=new Set();q.docs.forEach(d=>{const us=(d.data()||{}).us||[];const o=us[0]==uid?us[1]:us[0];if(o)ids.add(o)});
