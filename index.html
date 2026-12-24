@@ -1821,7 +1821,7 @@ var LSB={getItem:k=>window.localStorage.getItem('bp.'+k),setItem(k,v){window.loc
   if(mine&&old!==String(v)&&(old!==null||window.csTouched))try{const m=meta();m[k]=Date.now();o.call(LS,'csMeta',JSON.stringify(m));if(typeof csDirty=='function')csDirty(k)}catch(e){}}}catch(e){}})();
 /* 아이폰 홈 화면 앱(iOS 26): 내용이 화면보다 짧은 탭에서는 화면이 상태바 높이만큼 짧게 잡혀 아래 탭 바가 떠요.
    문서를 늘 화면 높이 이상으로 두면 화면을 끝까지 써요. (WebKit 301108) */
-const APPV='2.4.1';
+const APPV='2.4.2';
 (function(){const ios=/iPhone|iPod/.test(navigator.userAgent)&&navigator.standalone===true;if(!ios)return;
  const fit=()=>{const pt=innerHeight>=innerWidth,H=pt?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height);document.documentElement.style.minHeight=H+'px'};
  fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,300));addEventListener('pageshow',fit)})();
@@ -3799,7 +3799,7 @@ const SPC=[
 ['메탈 스리핑거 베이시스트',2,0,2,'#1f1f26','cape','#1f1f26','#7a0f1a','#1f1f26','band','','v','#2b2b33','fire','#c62828'],
 ['우주 퓨전 베이시스트',2,3,11,'#cfd4dc','cape','#2b2d6e','#64dfdf','#1f2340','','star','sg','#64dfdf','star'],
 ['전설의 황금손 베이시스트',3,2,9,'#ffcf33','cape','#fff3c4','#d4a017','#f4ecd0','','','lp','burst:#fff2a8:#d49a00','spark'],
-['김연월',4,0,9,'#cfd8fb','cape','#27306b','#c9d4ff','#1b2150','','','hl','burst:#eef2ff:#4a5ad0','moon','','ba'],
+['김연월',4,0,8,'#c3cbe6','leather','#27306b','#e6ebfb','#1b2150','','','hl','burst:#eef2ff:#4a5ad0','moon','','ba'],
 ['워킹 베이스 베이시스트',0,4,0,'#2b2222','vest','#2f3e66','#f4f4f4','#2a2f45','fedora','round','up','#a5562a','note','#2f3e66'],
 ['모타운 베이시스트',0,5,0,'#2b2222','suit','#2a9d8f','#ffd23f','#1f4e4a','','','strat','burst:#f2b04a:#4a1c0e','heart'],
 ['피크 베이시스트',0,0,1,'#e63946','denim','#3a5a8c','#ffffff','#22232b','','','strat','#1f1f26','bolt'],
@@ -3965,9 +3965,9 @@ function petVec(sp,st,skin,o){o=o||{};const S=SPC[sp]||SPC[0],uid=++PUID,K=SKINS
  const ey=hy+hr*.16,ex=hr*.37,erx=hr*(st==1?.15:.125),ery=hr*(st==1?.19:.16),my=hy+hr*.52,sw=f(hr*.065);
  b+=[-1,1].map(s=>`<circle cx="${f(hx+s*hr*.97)}" cy="${f(hy+hr*.12)}" r="${f(hr*.17)}" fill="${skc}" stroke="${OL(skc)}" stroke-width="2"/>`).join('');
  b+=`<circle cx="${hx}" cy="${hy}" r="${hr}" fill="${skc}" stroke="${OL(skc)}" stroke-width="2.4"/>`;
- b+=[-1,1].map(s=>`<ellipse cx="${f(hx+s*hr*.62)}" cy="${f(hy+hr*.5)}" rx="${f(hr*.16)}" ry="${f(hr*.1)}" fill="#ff8fab" opacity=".5"/>`).join('');
- const bc=pShade(hc,-.2);
- b+=[-1,1].map(s=>{const x=hx+s*ex;return leg?`<path d="M${f(x-s*erx*1.5)} ${f(ey-ery*2.2)}L${f(x+s*erx*1.2)} ${f(ey-ery*1.6)}" stroke="${bc}" stroke-width="${f(hr*.075)}" stroke-linecap="round"/>`:`<path d="M${f(x-erx*1.3)} ${f(ey-ery*1.85)}Q${f(x)} ${f(ey-ery*2.25)} ${f(x+erx*1.3)} ${f(ey-ery*1.85)}" stroke="${bc}" stroke-width="${f(hr*.06)}" fill="none" stroke-linecap="round"/>`}).join('');
+ b+=[-1,1].map(s=>`<ellipse cx="${f(hx+s*hr*.62)}" cy="${f(hy+hr*.5)}" rx="${f(hr*.16)}" ry="${f(hr*.1)}" fill="#ff8fab" opacity="${ba?0:.5}"/>`).join('');
+ const bc=pShade(hc,ba?-.62:-.2);
+ b+=[-1,1].map(s=>{const x=hx+s*ex;return ba?`<path d="M${f(x-s*erx*1.5)} ${f(ey-ery*1.65)}L${f(x+s*erx*1.7)} ${f(ey-ery*2.1)}" stroke="${bc}" stroke-width="${f(hr*.105)}" stroke-linecap="round"/>`:leg?`<path d="M${f(x-s*erx*1.5)} ${f(ey-ery*2.2)}L${f(x+s*erx*1.2)} ${f(ey-ery*1.6)}" stroke="${bc}" stroke-width="${f(hr*.075)}" stroke-linecap="round"/>`:`<path d="M${f(x-erx*1.3)} ${f(ey-ery*1.85)}Q${f(x)} ${f(ey-ery*2.25)} ${f(x+erx*1.3)} ${f(ey-ery*1.85)}" stroke="${bc}" stroke-width="${f(hr*.06)}" fill="none" stroke-linecap="round"/>`}).join('');
  if(mood=='happy')b+=[-1,1].map(s=>{const x=hx+s*ex;return `<path d="M${f(x-erx*1.1)} ${f(ey+1)}Q${f(x)} ${f(ey-ery*1.1)} ${f(x+erx*1.1)} ${f(ey+1)}" stroke="#2a2533" stroke-width="${f(hr*.08)}" fill="none" stroke-linecap="round"/>`}).join('');
  else if(mood=='sleep')b+=[-1,1].map(s=>{const x=hx+s*ex;return `<path d="M${f(x-erx*1.1)} ${f(ey)}Q${f(x)} ${f(ey+ery*.8)} ${f(x+erx*1.1)} ${f(ey)}" stroke="#2a2533" stroke-width="${f(hr*.075)}" fill="none" stroke-linecap="round"/>`}).join('')+`<text x="${f(hx+hr*1.1)}" y="${f(hy-hr*.9)}" font-size="14" font-weight="700" fill="#8a94a6">z</text><text x="${f(hx+hr*1.4)}" y="${f(hy-hr*1.3)}" font-size="10" font-weight="700" fill="#8a94a6">z</text>`;
  else b+=`<g class="peye" style="transform-origin:${hx}px ${f(ey)}px">`+[-1,1].map(s=>{const x=hx+s*ex;return `<ellipse cx="${f(x)}" cy="${f(ey)}" rx="${f(erx)}" ry="${f(ery)}" fill="#2a2533"/><circle cx="${f(x-erx*.35)}" cy="${f(ey-ery*.42)}" r="${f(erx*.45)}" fill="#fff"/><circle cx="${f(x+erx*.35)}" cy="${f(ey+ery*.4)}" r="${f(erx*.2)}" fill="#fff"/>`}).join('')+'</g>';
@@ -4060,8 +4060,9 @@ function pxDraw(sp,st,skin,o){const S=SPC[sp]||SPC[0],K=SKINS[skin]||SKINS.base,
  if(mood=='happy')ex.forEach(x=>{eyesC.push([x-1,ey+1],[x,ey],[x+1,ey+1])});
  else if(mood=='sleep')ex.forEach(x=>{eyesC.push([x-1,ey+1],[x,ey+1],[x+1,ey+1])});
  else{ex.forEach(x=>{if(bb){eyesO.push([x-1,ey,'#1e1a24'],[x,ey,'#1e1a24'],[x-1,ey+1,'#1e1a24'],[x,ey+1,'#1e1a24'],[x-1,ey,'#ffffff'])}else eyesO.push([x,ey,'#1e1a24'],[x,ey+1,'#1e1a24']);eyesC.push([x-1,ey+1],[x,ey+1],[x+1,ey+1])})}
- if(leg)ex.forEach((x,i)=>{const d=i?1:-1;P(x+d,ey-2,pShade(hc,-.3));P(x,ey-1,pShade(hc,-.3))});
- P(cx-6,ey+2,'#ff9db0');P(cx+5,ey+2,'#ff9db0');
+ const ba=S[15]=='ba'&&st>=3;if(ba)ex.forEach((x,i)=>{const c=pShade(hc,-.62);P(x,ey-1,c);P(x+(i?1:-1),ey-1,c)});
+ else if(leg)ex.forEach((x,i)=>{const d=i?1:-1;P(x+d,ey-2,pShade(hc,-.3));P(x,ey-1,pShade(hc,-.3))});
+ if(!ba){P(cx-6,ey+2,'#ff9db0');P(cx+5,ey+2,'#ff9db0')}
  if(mood=='rock'){R(cx-1,ey+3,2,2,'#b83a52');P(cx-1,ey+4,'#ff8a9a')}else if(mood=='happy'||mood=='prac'){R(cx-1,ey+3,2,1,'#b83a52')}else{R(cx-1,ey+3,2,1,pShade(skc,-.38))}
  /* 앞머리 */
  if(bb){R(cx-2,top,5,1,hc);P(cx,top-1,hc);P(cx+1,top-2,hc);P(cx+2,top-2,hc)}
@@ -4075,6 +4076,7 @@ function pxDraw(sp,st,skin,o){const S=SPC[sp]||SPC[0],K=SKINS[skin]||SKINS.base,
   else if(s3==5){for(let x=xl;x<=cx+3;x++)P(x,fh,hc);R(xl,fh+1,3,1,hc)}
   else if(s3==6||s3==11){for(let x=xl;x<=xr;x++){P(x,fh,hc);if(x>xl&&x<xr&&x%2)P(x,fh+1,hc)}}
   else if(s3==7){E(cx,top-2.4,2.6,2.2,hc);R(cx-1,top-1,2,1,'#ff6f91');for(let x=xl+1;x<=xr-1;x++)if(Math.abs(x-cx+.5)>1.5)P(x,fh,hc)}
+  else if(s3==8&&S[15]=='ba'){R(cx-4,top-1,7,1,hc);R(cx-1,top-2,5,1,hc);P(cx+4,top-1,hc);R(cx+1,top-2,2,1,light);for(let x=xl;x<=xr;x++)P(x,fh,hc);R(xl+1,fh+1,2,1,hc);P(xl+1,fh+2,hc);P(xr-1,fh+1,hc);P(cx,fh+1,hc)}
   else if(s3==8){P(xl+2,top-1,hc);P(cx,top-1,hc);P(xr-2,top-1,hc);for(let x=xl;x<=xr;x++)P(x,fh,hc);for(let x=xl+1;x<=xr-1;x+=2)P(x,fh+1,hc)}
   else if(s3==10){E(cx+1,top-.4,L.rx-1.5,2.6,hc,(x,y)=>y<top+1);P(cx+1,top-2,light);P(cx+2,top-2,light)}}
  /* 모자 · 안경 · 소품 */
