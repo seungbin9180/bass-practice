@@ -1,4 +1,4 @@
-const C='bass-lesson-v7',CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-512-maskable.png','./apple-touch-icon.png'];
+const C='bass-lesson-v8',CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-512-maskable.png','./apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 /* 같은 주소를 쓰는 다른 앱(기타 연습실)의 저장본은 건드리지 않고, 이 앱의 예전 저장본만 정리해요 */
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('bass-lesson-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
