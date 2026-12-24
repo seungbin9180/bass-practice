@@ -1315,6 +1315,18 @@ button.p.acdanger2{background:#c0392b;color:#fff}
 .pdfw{overflow-x:auto;border-radius:12px;background:#fff;margin:8px 0}.pdfw img{display:block;width:100%;height:auto}
 #pdfp .sc2{width:100%}
 .kyn{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 10px}.kyn span{display:flex;flex-direction:column;align-items:center;min-width:42px;padding:5px 6px;border:1px solid var(--bd);border-radius:10px;background:var(--card)}.kyn b{font-size:16px}.kyn small{font-size:11.5px;color:var(--mut)}.kyn .r{border-color:#e5484d}.kyn .r b{color:#e5484d}
+.kyn span{transition:transform .12s,background .12s}.kyn span.now{background:var(--a);border-color:var(--a);transform:translateY(-3px) scale(1.08)}.kyn span.now b,.kyn span.now small{color:#fff}
+/* 지금 치는 음: 지판 위를 움직이는 공 */
+.lvr{display:flex;align-items:center;gap:10px;min-height:58px;margin:0 0 8px;padding:8px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--card);font-variant-numeric:tabular-nums}
+.lvr .ln{min-width:42px;font-size:27px;font-weight:700;line-height:1;text-align:center;color:var(--at)}.lvr .lt{flex:1;min-width:0;font-size:14px;line-height:1.4}.lvr .lt small{display:block;font-size:12.5px;color:var(--mut)}.lvr .lx{flex:none;font-size:12.5px;line-height:1.4;color:var(--mut);text-align:right}.lvr .lx b{display:block;font-size:16px;color:var(--fg)}
+.lvb{transition:transform .13s cubic-bezier(.3,.8,.4,1);pointer-events:none}.lvb circle.c{fill:#ff9f1c;stroke:var(--card);stroke-width:2.5}.lvb text{font-size:13px;font-weight:800;fill:#2a1a00}
+.lvb circle.w{fill:none;stroke:#ff9f1c;stroke-width:3;opacity:0}.lvb.hit circle.w{animation:lvw .42s ease-out}.lvb.hit .p{animation:lvp .2s ease-out}
+.lvs{stroke:#ff9f1c;stroke-width:3;opacity:0;pointer-events:none}.lvs.hit{animation:lvs .4s linear}
+.lvn{fill:none;stroke:#ff9f1c;stroke-width:2.5;stroke-dasharray:4 3;pointer-events:none}
+@keyframes lvw{from{r:15px;opacity:.9}to{r:29px;opacity:0}}@keyframes lvp{from{transform:scale(1.3)}to{transform:none}}
+@keyframes lvs{0%{opacity:.95;transform:translateY(0)}20%{transform:translateY(-2.5px)}40%{transform:translateY(2.2px)}60%{transform:translateY(-1.4px)}80%{transform:translateY(.8px)}100%{opacity:0;transform:none}}
+@media(prefers-reduced-motion:reduce){.lvb,.kyn span{transition:none}.lvb.hit circle.w,.lvb.hit .p,.lvs.hit{animation:none}}
+.scroll svg#cylv{min-width:820px}
 .kyt{font-size:30px;font-weight:700;fill:var(--fg)}
 .cgst{display:grid;gap:2px}.cgst span{display:flex;gap:10px;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}.cgst i{font-style:normal;width:14px;color:var(--mut)}
 .eio{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.eio .sc2{min-height:48px;font-weight:600}.eio .ok{border-color:#15803d;background:color-mix(in srgb,#16a34a 14%,var(--card))}.eio .bad{border-color:#b91c1c;background:color-mix(in srgb,#dc2626 12%,var(--card))}
@@ -1640,12 +1652,13 @@ button.p.acdanger2{background:#c0392b;color:#fff}
 <div class="row"><select id="kydir" aria-label="방향"><option value="5">5도 아래로 C→F</option><option value="7">5도 위로 C→G</option></select><select id="kyr" aria-label="시작 키"></select></div>
 <div class="cyc"><svg id="kycircle" viewBox="0 0 300 300" aria-label="5도권"></svg></div>
 <div class="kyn" id="kyn"></div>
+<div class="lvr" id="kyr2"></div>
 <div class="scroll"><svg id="kyb" viewBox="-24 0 556 146"></svg></div>
 <div class="row cyrow"><span class="mut2">BPM</span><input type="number" id="kybpm" value="80" min="30" max="200" inputmode="numeric"><select id="kylen" aria-label="키마다 마디 수"><option value="1">키마다 1마디</option><option value="2" selected>키마다 2마디</option><option value="4">키마다 4마디</option></select></div>
 <div class="row ivo"><label><input type="checkbox" id="kysnd" checked> 베이스 예시</label><label><input type="checkbox" id="kyclk" checked> 클릭</label><label><input type="checkbox" class="cinck" checked> 3카운트</label></div>
 <div class="ckrow"><span>클릭 소리</span><input type="range" class="ckv" min="0" max="2" step=".05" value="1" aria-label="클릭 소리 크기"><b class="ckvl">100%</b></div>
 <button class="p" id="kygo">12키 돌리기 시작</button>
-<details class="how"><summary>사용법</summary><ul><li>코드톤이나 스케일을 고르고 시작하면 5도권을 따라 12키를 차례로 돌아요. 원의 키를 누르면 그 키의 음과 지판이 나와요.</li><li>코드톤은 근음부터 4분음표로, 스케일은 8분음표로 올라갔다 내려와요. <b>베이스 예시</b>를 끄면 클릭만 나오니 직접 쳐 보세요.</li><li><b>트라이어드 폼</b>은 3개 줄 묶음에서 전위를 이어 가는 연습이에요.</li></ul></details>
+<details class="how"><summary>사용법</summary><ul><li>코드톤이나 스케일을 고르고 시작하면 5도권을 따라 12키를 차례로 돌아요. 원의 키를 누르면 그 키의 음과 지판이 나와요.</li><li>시작하면 <b>주황 공</b>이 지금 칠 자리로 움직이고, 점선 동그라미가 다음 자리예요. 위에는 음 이름, 줄, 프렛, 손가락이 나와요. 진한 점이 이번에 칠 음이고 흐린 점은 같은 음의 다른 자리예요.</li><li>코드톤은 근음부터 4분음표로, 스케일은 8분음표로 올라갔다 내려와요. <b>베이스 예시</b>를 끄면 클릭만 나오니 직접 쳐 보세요.</li><li><b>트라이어드 폼</b>은 3개 줄 묶음에서 전위를 이어 가는 연습이에요.</li></ul></details>
 </div>
 <div id="cytp" hidden>
 <div class="seg" id="cyset"></div>
@@ -1653,11 +1666,14 @@ button.p.acdanger2{background:#c0392b;color:#fff}
 <div class="seg" id="cyfm"><button data-f="t" class="on">3폼씩</button><button data-f="0">원위치</button><button data-f="1">1전위</button><button data-f="2">2전위</button><button data-f="a">이어치기</button></div>
 <div class="row"><select id="cydir"><option value="5">5도 아래로 C→F</option><option value="7">5도 위로 C→G</option></select><select id="cyr"></select></div>
 <div class="cyc"><svg id="cycircle" viewBox="0 0 300 300" aria-label="5도권"></svg></div>
-<div class="tdr cyg" id="cygrid"></div>
-<div class="row cyrow"><span class="mut2">BPM</span><input type="number" id="cybpm" value="60" min="30" max="200" inputmode="numeric"><select id="cylen"><option value="4">폼마다 4박</option><option value="2">폼마다 2박</option><option value="1">폼마다 1박</option></select><label class="cyck"><input type="checkbox" id="cyclk" checked> 클릭</label><label class="cyck"><input type="checkbox" class="cinck" checked> 3카운트</label></div>
+<div class="lvr" id="cyr2"></div>
+<div class="scroll"><svg id="cylv" viewBox="-24 0 756 146"></svg></div>
+<div class="row cyrow"><span class="mut2">BPM</span><input type="number" id="cybpm" value="60" min="30" max="200" inputmode="numeric"><select id="cylen" aria-label="폼마다 박 수"><option value="4">폼마다 4박</option><option value="2">폼마다 2박</option><option value="1">폼마다 1박</option></select></div>
+<div class="row cyrow"><select id="cyst" aria-label="치는 방법"><option value="a">한 음씩</option><option value="s">한꺼번에</option></select><label class="cyck"><input type="checkbox" id="cyclk" checked> 클릭</label><label class="cyck"><input type="checkbox" class="cinck" checked> 3카운트</label></div>
 <div class="ckrow"><span>클릭 소리</span><input type="range" class="ckv" min="0" max="2" step=".05" value="1" aria-label="클릭 소리 크기"><b class="ckvl">100%</b></div>
 <button class="p" id="cygo">사이클 재생</button>
-<details class="how"><summary>사용법</summary><ul><li><b>3폼씩</b>: 한 코드의 원위치·1전위·2전위를 낮은 프렛부터 친 뒤 5도권 다음 코드로 넘어가요(12코드 × 3폼).</li><li><b>원위치·1전위·2전위</b>: 그 폼 하나로 12코드를 한 바퀴 돌아요. 지판 위치만 가장 가깝게 옮겨요.</li><li><b>이어치기</b>: 다음 코드로 갈 때 손이 가장 적게 움직이는 전위를 골라 이어요.</li><li>줄 세트는 줄 수에 맞춰 나오고, 개방현은 쓰지 않아요. 카드를 누르면 그 코드 소리가 나요.</li></ul></details>
+<div class="tdr cyg" id="cygrid"></div>
+<details class="how"><summary>사용법</summary><ul><li><b>3폼씩</b>: 한 코드의 원위치·1전위·2전위를 낮은 프렛부터 친 뒤 5도권 다음 코드로 넘어가요(12코드 × 3폼).</li><li><b>원위치·1전위·2전위</b>: 그 폼 하나로 12코드를 한 바퀴 돌아요. 지판 위치만 가장 가깝게 옮겨요.</li><li><b>이어치기</b>: 다음 코드로 갈 때 손이 가장 적게 움직이는 전위를 골라 이어요.</li><li>재생하면 지판 위의 <b>주황 공</b>이 지금 치는 음이고, 점선 동그라미가 다음 음이에요. <b>한 음씩</b>은 낮은 음부터 하나씩, <b>한꺼번에</b>는 세 음을 같이 쳐요.</li><li>줄 세트는 줄 수에 맞춰 나오고, 개방현은 쓰지 않아요. 카드를 누르면 그 코드 소리가 나요.</li></ul></details>
 </div>
 </div>
 </section>
@@ -1778,7 +1794,7 @@ var LSB={getItem:k=>window.localStorage.getItem('bp.'+k),setItem(k,v){window.loc
   if(mine&&old!==String(v)&&(old!==null||window.csTouched))try{const m=meta();m[k]=Date.now();o.call(LS,'csMeta',JSON.stringify(m));if(typeof csDirty=='function')csDirty(k)}catch(e){}}}catch(e){}})();
 /* 아이폰 홈 화면 앱(iOS 26): 내용이 화면보다 짧은 탭에서는 화면이 상태바 높이만큼 짧게 잡혀 아래 탭 바가 떠요.
    문서를 늘 화면 높이 이상으로 두면 화면을 끝까지 써요. (WebKit 301108) */
-const APPV='2.1';
+const APPV='2.2';
 (function(){const ios=/iPhone|iPod/.test(navigator.userAgent)&&navigator.standalone===true;if(!ios)return;
  const fit=()=>{const pt=innerHeight>=innerWidth,H=pt?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height);document.documentElement.style.minHeight=H+'px'};
  fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,300));addEventListener('pageshow',fit)})();
@@ -2993,6 +3009,19 @@ $('#tqbtns').onclick=e=>{const b=e.target.closest('button');if(!b)return;tqq=b.d
 $('#tqout').onclick=e=>{const d=e.target.closest('[data-m]');if(!d)return;const t=ac().currentTime+.02;d.dataset.m.split(',').forEach((m,i)=>pluck(+m,t+i*.16,1.6,.17))};
 drawTriad();
 
+/* 지금 치는 음 보여 주기: 5도권의 코드톤 · 스케일 · 트라이어드가 같이 써요 */
+const LVF=['개방현','검지(1)','중지(2)','약지(3)','새끼(4)'],lvX=f=>f?10+f*40:14,lvY=s=>22+s*30;
+function lvNeck(id,dots,nf){const v=$(id),b=neckSVG(dots,nf);v.setAttribute('viewBox',b.vb);if(!v.querySelector('.lvo'))v.innerHTML='<g class="nk"></g><g class="lvo"></g>';v.firstChild.innerHTML=b.s}
+/* cur·next: [{s,f,nm}] */
+function lvHit(id,cur,next,nf){const o=$(id).querySelector('.lvo');if(!o)return;if(o.dataset.n!=cur.length+'|'+NS){o.dataset.n=cur.length+'|'+NS;o.innerHTML='<g class="nx"></g>'+cur.map(()=>`<line class="lvs" x1="30" x2="${30+nf*40}"/>`).join('')+cur.map(()=>'<g class="lvb"><circle class="w" r="15"/><g class="p"><circle class="c" r="15"/><text y="4.5" text-anchor="middle"></text></g></g>').join('')}
+ o.querySelector('.nx').innerHTML=(next||[]).filter(n=>!cur.some(c=>c.s==n.s&&c.f==n.f)).map(n=>`<circle class="lvn" cx="${lvX(n.f)}" cy="${lvY(n.s)}" r="16"/>`).join('');
+ const B=o.querySelectorAll('.lvb'),L=o.querySelectorAll('.lvs');B.forEach(e=>e.classList.remove('hit'));L.forEach(e=>e.classList.remove('hit'));o.getBoundingClientRect();
+ cur.forEach((c,i)=>{B[i].style.transform=`translate(${lvX(c.f)}px,${lvY(c.s)}px)`;B[i].querySelector('text').textContent=c.nm;L[i].setAttribute('y1',lvY(c.s));L[i].setAttribute('y2',lvY(c.s));L[i].setAttribute('x1',c.f?lvX(c.f):30);B[i].classList.add('hit');L[i].classList.add('hit')})}
+function lvOff(id,next){const o=$(id).querySelector('.lvo');if(!o)return;o.dataset.n='';o.innerHTML=next?`<circle class="lvn" cx="${lvX(next.f)}" cy="${lvY(next.s)}" r="16"/>`:''}
+/* 칠 자리가 화면 안에 오게 지판만 옆으로 밀어요 */
+function lvSee(id,fs,nf){const v=$(id),w=v.parentNode,vw=v.getBoundingClientRect().width;if(!vw||vw<=w.clientWidth+2)return;const k=vw/(76+nf*40),a=lvX(Math.min(...fs)),b=lvX(Math.max(...fs));w.scrollTo({left:Math.max(0,((a+b)/2+24)*k-w.clientWidth/2),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+function lvRead(id,c,n,hint){$(id).innerHTML=`<span class="ln">${c.nm}</span><div class="lt"><b>${stName(c.s)}줄 ${c.f?c.f+'프렛':'개방현'}${c.f?' · '+LVF[c.fg]:''}</b><small>${hint||''}${c.d=='R'?'근음':c.d+'음'}</small></div>${n?`<div class="lx">다음<b>${n.nm}</b></div>`:''}`}
+
 /* 코드표: 5도권 사이클 (트라이어드 보이스 리딩) */
 let cyS=1,cyQ='M',cyM='t',cyF=[],cyOn=false,cyPath=[],cyCur=-1;
 const cyName=(pc,dir)=>({0:'C',1:'D♭',2:'D',3:'E♭',4:'E',5:'F',6:dir==5?'G♭':'F♯',7:'G',8:'A♭',9:'A',10:'B♭',11:'B'})[pc];
@@ -3024,17 +3053,24 @@ function cyCircle(){const dir=+$('#cydir').value,q=cyQ,sf={M:'',m:'m',dim:'°',a
 function cyTriple(r,q,set){const pos=c=>c.fr.reduce((a,b)=>a+b,0)/3,C=triCands(r,q,set),out=[];[0,1,2].forEach(fi=>{const cs=C.filter(c=>c.fi==fi).sort((a,b)=>pos(a)-pos(b));if(cs.length)out.push(cs[0])});return out.sort((a,b)=>pos(a)-pos(b))}
 function cyDraw(){const set=CYSET[cyS],dir=+$('#cydir').value,step=dir==5?5:7,lb=TQ[cyQ].lb,nm=TQ[cyQ].nm,g=$('#cygrid');
  if(cyM==='t'){const r0=+$('#cyr').value,roots=Array.from({length:12},(_,k)=>(r0+step*k)%12);cyF=roots.map(r=>cyTriple(r,cyQ,set));cyPath=cyF.map((F,k)=>Object.assign({r:roots[k]},F[0]));g.className='cyg3';
-  g.innerHTML=cyF.map((F,k)=>`<div class="cy3" data-k="${k}"><div class="cyh"><i>${k+1}</i><b>${cyName(roots[k],dir)}${nm}</b><span>원위치·1전위·2전위를 낮은 프렛부터</span></div><div class="cy3f">${F.map((c,j)=>`<div data-s="${k*3+j}" class="${k*3+j==cyCur?'cur':''}">${diag(c.fr,set,c.form,lb)}<small>${FN[c.fi]} · ${Math.min(...c.fr)}fr</small></div>`).join('')}</div></div>`).join('');cyCircle();return}
+  g.innerHTML=cyF.map((F,k)=>`<div class="cy3" data-k="${k}"><div class="cyh"><i>${k+1}</i><b>${cyName(roots[k],dir)}${nm}</b><span>원위치·1전위·2전위를 낮은 프렛부터</span></div><div class="cy3f">${F.map((c,j)=>`<div data-s="${k*3+j}" class="${k*3+j==cyCur?'cur':''}">${diag(c.fr,set,c.form,lb)}<small>${FN[c.fi]} · ${Math.min(...c.fr)}fr</small></div>`).join('')}</div></div>`).join('');cyCircle();cyLive(cyCur);return}
  g.className='tdr cyg';cyPath=cyPlan(+$('#cyr').value,cyQ,set,step,cyM);
  g.innerHTML=cyPath.map((c,k)=>{const mn=Math.min(...c.fr.filter(f=>f>0).concat(99));return `<div data-k="${k}" class="${k==cyCur?'cur':''}"><div class="cyh"><i>${k+1}</i><b>${cyName(c.r,dir)}${nm}</b></div>${diag(c.fr,set,c.form,lb)}<small>${FN[c.fi]}${mn<99?' · '+mn+'fr':''}</small></div>`}).join('');
- cyCircle()}
-function cyHL(k){const T=cyM==='t',ci=k<0?-1:T?Math.floor(k/3):k,prev=cyCur<0?-1:T?Math.floor(cyCur/3):cyCur;cyCur=k;
- if(T){$$('#cygrid [data-s]').forEach(d=>d.classList.toggle('cur',+d.dataset.s==k));$$('#cygrid .cy3').forEach(d=>{const on=+d.dataset.k==ci;d.classList.toggle('on',on);if(on&&cyOn&&ci!=prev){try{d.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}}})}
- else $$('#cygrid>div').forEach(d=>d.classList.toggle('cur',+d.dataset.k==k));$$('#cycircle .cyn').forEach(d=>d.classList.toggle('cur',+d.dataset.k==ci))}
+ cyCircle();cyLive(cyCur)}
+/* 지금 폼의 세 음 (낮은 음부터) */
+const cyN=()=>cyM==='t'?36:12,cyAt=k=>cyM==='t'?(cyF[Math.floor(k/3)]||[])[k%3]:cyPath[k];
+function cyNotes(k){const c=cyAt(k),set=CYSET[cyS];if(!c)return[];const r=c.r!=null?c.r:cyPath[Math.floor(k/3)].r,rn=cyName(r,+$('#cydir').value),L='CDEFGAB',NAT=[0,2,4,5,7,9,11],mn=Math.min(...c.fr);
+ return c.fr.map((f,i)=>{const d=TQ[cyQ].lb[c.form[i]],n=d=='R'?1:+d.replace(/\D/g,''),li=(L.indexOf(rn[0])+n-1)%7,pc=(r+TQ[cyQ].iv[c.form[i]])%12;let a=((pc-NAT[li])%12+12)%12;if(a>6)a-=12;const nm=Math.abs(a)>1?RN[pc]:L[li]+(a>0?'♯':a<0?'♭':'');return{s:set[i]-1,f,d,nm,m:c.m[i],fg:Math.min(4,f-mn+1),ch:rn+({M:'',m:'m',dim:'dim',aug:'aug'}[cyQ])+' '+FN[c.fi]+' · '}})}
+function cyLive(k){if(k<0||!cyAt(k))k=0;const N=cyNotes(k);if(!N.length)return;lvNeck('#cylv',N.map(n=>({s:n.s,f:n.f,l:n.d,c:n.d=='R'?'#e5484d':'var(--fg)',t:n.d=='R'?'#fff':'var(--bg)'})),17);if(!cyOn)lvOff('#cylv',N[0]);lvRead('#cyr2',N[0],N[1],N[0].ch);lvSee('#cylv',N.map(n=>n.f),17)}
+function cyHL(k){const T=cyM==='t',ci=k<0?-1:T?Math.floor(k/3):k;cyCur=k;
+ if(T){$$('#cygrid [data-s]').forEach(d=>d.classList.toggle('cur',+d.dataset.s==k));$$('#cygrid .cy3').forEach(d=>{const on=+d.dataset.k==ci;d.classList.toggle('on',on);})}
+ else $$('#cygrid>div').forEach(d=>d.classList.toggle('cur',+d.dataset.k==k));$$('#cycircle .cyn').forEach(d=>d.classList.toggle('cur',+d.dataset.k==ci));cyLive(k)}
 function cyStrum(c,t,d){c.m.forEach((m,i)=>pluck(m,t+i*.028,d,.16))}
 const CYT=Transport(()=>Math.max(30,Math.min(200,+$('#cybpm').value||60)),(b,t)=>{const L=+$('#cylen').value||4,T=cyM==='t',k=Math.floor(b/L)%(T?36:12),bp=60/Math.max(30,Math.min(200,+$('#cybpm').value||60));
  if($('#cyclk').checked)ctone(b%L==0?1200:800,t,.04,'square',b%L==0?.09:.06);
- if(b%L==0){const c=T?(cyF[Math.floor(k/3)]||[])[k%3]:cyPath[k];if(c)cyStrum(c,t,Math.max(.6,L*bp*.92));later(t,()=>{if(cyOn)cyHL(k)})}});
+ const p=b%L;if(p==0)later(t,()=>{if(cyOn)cyHL(k)});const N=cyNotes(k),M=cyNotes((k+1)%cyN());if(!N.length)return;
+ if($('#cyst').value=='s'){if(p==0){cyStrum(cyAt(k),t,Math.max(.6,L*bp*.92));later(t,()=>{if(cyOn){lvHit('#cylv',N,M,17);lvRead('#cyr2',N[0],M[0],N[0].ch)}})}return}
+ const n=L==4?1:L==2?2:3,pt=L==1?[0,1,2]:[0,1,2,1];for(let i=0;i<n;i++){const q=p*n+i,c=N[pt[q]],x=q+1<pt.length?N[pt[q+1]]:M[0],tt=t+i*bp/n;pluck(c.m,tt,bp/n*.95,.18);later(tt,()=>{if(cyOn){lvHit('#cylv',[c],[x],17);lvRead('#cyr2',c,x,c.ch)}})}});
 function cyStop(){ciCancel();CYT.stop();cyOn=false;$('#cygo').textContent='사이클 재생';cyHL(-1)}
 $('#cyr').innerHTML=Array.from({length:12},(_,i)=>`<option value="${i}">${cyName(i,5)} 부터</option>`).join('');
 function cySetUi(){$('#cyset').innerHTML=Array.from({length:NS-2},(_,i)=>`<button data-s="${i+1}"${i+1==cyS?' class="on"':''}>${i+1}~${i+3}번줄</button>`).join('')}cySetUi();
@@ -3044,7 +3080,7 @@ $('#cyq').onclick=e=>{const b=e.target.closest('button');if(!b)return;cyQ=b.data
 $('#cyfm').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(cyOn)cyStop();cyM=b.dataset.f=='a'||b.dataset.f=='t'?b.dataset.f:+b.dataset.f;$$('#cyfm button').forEach(x=>x.classList.toggle('on',x==b));cyDraw()};
 $('#cygrid').onclick=e=>{const f=e.target.closest('[data-s]');if(f){const s2=+f.dataset.s,c=(cyF[Math.floor(s2/3)]||[])[s2%3];if(c){cyStrum(c,ac().currentTime+.03,1.6);if(!cyOn)cyHL(s2)}return}const d=e.target.closest('[data-k]');if(!d||cyM==='t')return;const c=cyPath[+d.dataset.k];if(c)cyStrum(c,ac().currentTime+.03,1.6)};
 $('#cycircle').onclick=e=>{const d=e.target.closest('.cyn');if(!d)return;const c=cyPath[+d.dataset.k];if(c){cyStrum(c,ac().currentTime+.03,1.6);if(!cyOn)cyHL(+d.dataset.k)}};
-$('#cygo').onclick=()=>{try{ac()}catch(e){}if(cyOn){cyStop();return}cyOn=true;$('#cygo').textContent='정지';CYT.start(ciDelay(Math.max(30,Math.min(200,+$('#cybpm').value||60)),undefined,0))};
+$('#cygo').onclick=()=>{try{ac()}catch(e){}if(cyOn){cyStop();return}cyOn=true;$('#cygo').textContent='정지';cyHL(0);CYT.start(ciDelay(Math.max(30,Math.min(200,+$('#cybpm').value||60)),undefined,0))};
 cyDraw();
 
 /* 코드표: 5도권 · 코드톤이나 스케일로 12키 돌리기 */
@@ -3057,14 +3093,20 @@ function kyShow(i){kyI=i;const R=kyRoots(),r=R[i%12],nx=R[(i+1)%12],q=kySet(),C=
  let g=`<circle cx="${C}" cy="${C}" r="118" fill="none" stroke="var(--bd)" stroke-width="1.5"/>`;R.forEach((pc,k)=>{const[x,y]=at(pc);g+=`<g class="cyn${pc==r?' cur':''}${pc==nx?' st':''}" data-k="${k}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="21"/><text x="${x.toFixed(1)}" y="${(y+5).toFixed(1)}" text-anchor="middle">${RN[pc]}</text></g>`});
  g+=`<text x="${C}" y="${C-2}" text-anchor="middle" class="kyt">${RN[r]}${q.sym}</text>${q.nm?`<text x="${C}" y="${C+20}" text-anchor="middle" class="cyt2">${q.nm}</text>`:''}<text x="${C}" y="${C+40}" text-anchor="middle" class="cyt2">다음 ${RN[nx]}${q.sym}</text>`;$('#kycircle').innerHTML=g;
  const it=q.deg.map(d=>Object.assign(spellD(r,d),{d:d=='1'?'R':prD(d)}));$('#kyn').innerHTML=it.map((x,j)=>`<span${j?'':' class="r"'}><b>${x.nm}</b><small>${x.d}</small></span>`).join('');
- const m={};it.forEach(x=>m[x.pc]=x);const dots=[];for(let s=0;s<NS;s++)for(let f=0;f<=12;f++){const x=m[(OP[s]+f)%12];if(x)dots.push({s,f,l:x.d,c:x.pc==r?'#e5484d':'var(--fg)',t:x.pc==r?'#fff':'var(--bg)'})}
- const b=neckSVG(dots,12);$('#kyb').setAttribute('viewBox',b.vb);$('#kyb').innerHTML=b.s}
+ const m={},Q=kySeq(i%12),on={};Q.nt.forEach(n=>on[n.s+'_'+n.f]=1);it.forEach(x=>m[x.pc]=x);const dots=[];for(let s=0;s<NS;s++)for(let f=0;f<=12;f++){const x=m[(OP[s]+f)%12];if(x)dots.push({s,f,l:x.d,o:on[s+'_'+f]?1:.2,c:x.pc==r?'#e5484d':'var(--fg)',t:x.pc==r?'#fff':'var(--bg)'})}
+ lvNeck('#kyb',dots,12);if(!kyOn)lvOff('#kyb',Q.nt[0]);lvRead('#kyr2',Q.nt[0],Q.nt[1]);lvSee('#kyb',Q.nt.map(n=>n.f),12)}
+/* 한 키에서 칠 음과 자리: 한 포지션(네 프렛, 필요하면 한 프렛 더) 안에서 골라요 */
+function kySeq(k){const r=kyRoots()[k],q=kySet(),lo=LOW<28?28:LOW,rm=lo+((r-lo)%12+12)%12,A=q.deg.map(d=>{let s=NATP[+d.replace(/\D/g,'')-1];for(const c of d)s+=c=='#'?1:c=='b'?-1:0;const x=spellD(r,d);return{m:rm+(s+12)%12,nm:x.nm,d:d=='1'?'R':prD(d)}});
+ const all=kyM=='s'?A.concat([Object.assign({},A[0],{m:rm+12})]):A;let best=null;
+ for(let w=1;w<=9;w++){let cost=w*.3,ok=true;const P=all.map(n=>{let b=null;for(let s=0;s<NS;s++){const f=n.m-OP[s];if(f<0||f>12||f<w-1||f>w+4)continue;const c=f==0?.6:f==w-1||f==w+4?2:0;if(!b||c<b.c)b={s,f,c,fg:f==0?0:Math.max(1,Math.min(4,f-w+1))}}if(!b){ok=false;return null}cost+=b.c;return Object.assign({},n,b)});if(ok&&(!best||cost<best.cost))best={cost,P}}
+ const nt=best.P;return{nt,sq:kyM=='c'?(nt.length==3?[0,1,2,1]:[0,1,2,3]):nt.map((_,i)=>i).concat(nt.map((_,i)=>i).slice(1,-1).reverse())}}
+function kyHit(c,x,j){lvHit('#kyb',[c],[x],12);lvRead('#kyr2',c,x);const n=$$('#kyn span');n.forEach((e,i)=>e.classList.toggle('now',i==j%n.length))}
 const kyBpm=()=>Math.max(30,Math.min(200,+$('#kybpm').value||80));
 const KYT=Transport(kyBpm,(b,t)=>{const L=8*(+$('#kylen').value||2),k=Math.floor(b/L)%12,p=b%L;if(b%2==0&&$('#kyclk').checked)ctone(b%8==0?1300:900,t,.04,'square',b%8==0?.09:.06);
- if(p==0)later(t,()=>{if(kyOn)kyShow(k)});const r=kyRoots()[k],q=kySet(),lo=LOW<28?28:LOW,rm=lo+((r-lo)%12+12)%12,ms=q.deg.map(d=>{let s=NATP[+d.replace(/\D/g,'')-1];for(const c of d)s+=c=='#'?1:c=='b'?-1:0;return rm+(s+12)%12});
- if(!$('#kysnd').checked)return;if(kyM=='c'){if(p%2==0){const pt=ms.length==3?[0,1,2,1]:[0,1,2,3];pluck(ms[pt[(p/2)%4]],t,60/kyBpm()*.95,.18)}}
- else{const sq=ms.concat([rm+12],ms.slice(1).reverse());pluck(sq[p%sq.length],t,30/kyBpm()*.98,.18)}},2);
-function kyStop(){ciCancel();KYT.stop();kyOn=false;$('#kygo').textContent='12키 돌리기 시작'}
+ if(p==0)later(t,()=>{if(kyOn)kyShow(k)});const cd=kyM=='c';if(cd&&p%2)return;
+ const Q=kySeq(k),st=cd?p/2:p,j=Q.sq[st%Q.sq.length],c=Q.nt[j],last=p+(cd?2:1)>=L,x=last?kySeq((k+1)%12).nt[0]:Q.nt[Q.sq[(st+1)%Q.sq.length]];
+ later(t,()=>{if(kyOn)kyHit(c,x,j)});if($('#kysnd').checked)pluck(c.m,t,(cd?60:30)/kyBpm()*.96,.18)},2);
+function kyStop(){ciCancel();KYT.stop();kyOn=false;kyShow(kyI);$('#kygo').textContent='12키 돌리기 시작'}
 $('#kygo').onclick=()=>{try{ac()}catch(e){}if(kyOn){kyStop();return}kyOn=true;kyShow(0);$('#kygo').textContent='정지';KYT.start(ciDelay(kyBpm(),undefined,0))};
 $('#kyr').innerHTML=RN.map((n,i)=>`<option value="${i}">${n} 부터</option>`).join('');kyOpts();
 $('#kym').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(kyOn)kyStop();kyM=b.dataset.m;$$('#kym button').forEach(x=>x.classList.toggle('on',x==b));$('#kyp').hidden=kyM=='t';$('#cytp').hidden=kyM!='t';if(cyOn)cyStop();if(kyM!='t'){kyOpts();kyShow(0)}else cyDraw()};
