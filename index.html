@@ -1821,7 +1821,7 @@ var LSB={getItem:k=>window.localStorage.getItem('bp.'+k),setItem(k,v){window.loc
   if(mine&&old!==String(v)&&(old!==null||window.csTouched))try{const m=meta();m[k]=Date.now();o.call(LS,'csMeta',JSON.stringify(m));if(typeof csDirty=='function')csDirty(k)}catch(e){}}}catch(e){}})();
 /* 아이폰 홈 화면 앱(iOS 26): 내용이 화면보다 짧은 탭에서는 화면이 상태바 높이만큼 짧게 잡혀 아래 탭 바가 떠요.
    문서를 늘 화면 높이 이상으로 두면 화면을 끝까지 써요. (WebKit 301108) */
-const APPV='2.4';
+const APPV='2.4.1';
 (function(){const ios=/iPhone|iPod/.test(navigator.userAgent)&&navigator.standalone===true;if(!ios)return;
  const fit=()=>{const pt=innerHeight>=innerWidth,H=pt?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height);document.documentElement.style.minHeight=H+'px'};
  fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,300));addEventListener('pageshow',fit)})();
@@ -3799,7 +3799,7 @@ const SPC=[
 ['메탈 스리핑거 베이시스트',2,0,2,'#1f1f26','cape','#1f1f26','#7a0f1a','#1f1f26','band','','v','#2b2b33','fire','#c62828'],
 ['우주 퓨전 베이시스트',2,3,11,'#cfd4dc','cape','#2b2d6e','#64dfdf','#1f2340','','star','sg','#64dfdf','star'],
 ['전설의 황금손 베이시스트',3,2,9,'#ffcf33','cape','#fff3c4','#d4a017','#f4ecd0','','','lp','burst:#fff2a8:#d49a00','spark'],
-['김연월',4,0,2,'#dfe6ff','cape','#27306b','#c9d4ff','#1b2150','','','sg','burst:#eef2ff:#4a5ad0','moon'],
+['김연월',4,0,9,'#cfd8fb','cape','#27306b','#c9d4ff','#1b2150','','','hl','burst:#eef2ff:#4a5ad0','moon','','ba'],
 ['워킹 베이스 베이시스트',0,4,0,'#2b2222','vest','#2f3e66','#f4f4f4','#2a2f45','fedora','round','up','#a5562a','note','#2f3e66'],
 ['모타운 베이시스트',0,5,0,'#2b2222','suit','#2a9d8f','#ffd23f','#1f4e4a','','','strat','burst:#f2b04a:#4a1c0e','heart'],
 ['피크 베이시스트',0,0,1,'#e63946','denim','#3a5a8c','#ffffff','#22232b','','','strat','#1f1f26','bolt'],
@@ -3847,9 +3847,12 @@ const PGB={strat:'M-6 -15C-8 -22 -11 -37 -18 -38C-25 -38 -23 -26 -21 -14C-20 -4 
  lp:'M-6 -19C-9 -26 -18 -25 -18 -16C-18 -9 -15 -5 -18 3C-23 16 -19 31 0 31C19 31 23 16 18 4C15 -3 17 -9 14 -14C11 -19 7 -17 5 -12Z',
  v:'M-4 -18L-25 28Q-22 32 -15 31L0 9L15 31Q22 32 25 28L4 -18Z',
  sg:'M-6 -14C-7 -22 -10 -41 -16 -42C-22 -42 -21 -29 -19 -15C-17 -4 -22 6 -21 17C-18 30 -6 31 2 30C15 29 22 21 20 9C18 0 15 -4 17 -14C19 -24 18 -32 14 -32C9 -31 8 -20 6 -14Z',
+ hl:'M-6 -9C-8 -15 -11 -25 -16 -25C-21 -24 -19 -14 -18 -6C-17 2 -20 8 -18 16C-16 22 -11 22 -8 25C-4 28 6 28 9 24C13 21 19 20 19 12C19 4 15 1 16 -6C17 -14 16 -19 12 -18C8 -17 8 -12 6 -9Z',
  up:'M0 -33C9 -33 15 -28 16 -20C17 -12 11 -9 11 -3C11 3 21 6 22 18C23 32 12 38 0 38C-12 38 -23 32 -22 18C-21 6 -11 3 -11 -3C-11 -9 -17 -12 -16 -20C-15 -28 -9 -33 0 -33Z',
  acou:'M0 -26C13 -26 18 -19 16 -11C14 -5 12 -3 14 1C24 6 27 31 0 32C-27 31 -24 6 -14 1C-12 -3 -14 -5 -16 -11C-18 -19 -13 -26 0 -26Z'};
 function pGuitar(t,col,uid,defs){const fill=pFill(col,'gb'+uid,defs),base=pSolid(col),ol=pShade(base,-.5),hw='#d9dde3',maple=t=='strat'||t=='tele',fb=maple?'#e3b878':'#4a2c1a',ac=t=='acou'||t=='clas'||t=='arch',sc=t=='clas'?.9:t=='arch'?1.1:1,top=ac?-22:-16;
+ /* 헤드 없는 작은 6현: 넥 끝이 잘려 있고 줄감개는 브리지에 있어요 */
+ if(t=='hl'){const S6=[-3.9,-2.35,-.8,.8,2.35,3.9];return `<path d="${PGB.hl}" fill="${fill}" stroke="${ol}" stroke-width="1.8" stroke-linejoin="round"/><path d="M-5 -86H5L5.6 -4H-5.6Z" fill="#2a1d18" stroke="#120c0a" stroke-width="1"/>${[0,1,2,3,4,5,6,7,8,9].map(i=>`<path d="M-5 ${-79+i*7.4}H5" stroke="#cfd3d8" stroke-width=".6"/>`).join('')}${[-60.5,-45.7,-30.9].map(y=>`<circle cx="0" cy="${y}" r="1.1" fill="#dfe6ff"/>`).join('')}<rect x="-6" y="-90" width="12" height="5.4" rx="1.6" fill="#1a1a20" stroke="${hw}" stroke-width=".7"/><rect x="-7.5" y="0" width="15" height="5" rx="1.4" fill="#1a1a20"/><rect x="-7.5" y="9" width="15" height="5" rx="1.4" fill="#1a1a20"/><rect x="-7" y="17.5" width="14" height="5.5" rx="1" fill="#33343d" stroke="${hw}" stroke-width=".5"/>${S6.map(x=>`<path d="M${(x*1.45).toFixed(1)} 23V27.5" stroke="${hw}" stroke-width="1.5" stroke-linecap="round"/>`).join('')}<circle cx="13" cy="9" r="1.7" fill="#1a1a20"/><circle cx="13.5" cy="14.5" r="1.7" fill="#1a1a20"/>${S6.map(x=>`<path d="M${x} -86L${(x*1.35).toFixed(1)} 19" stroke="#f2f2f2" stroke-width=".55" opacity=".9"/>`).join('')}`}
  if(t=='up'){const st4=[-2.1,-.7,.7,2.1];return `<path d="M0 36V46" stroke="#8a8f99" stroke-width="2" stroke-linecap="round"/><path d="${PGB.up}" fill="${fill}" stroke="${ol}" stroke-width="1.8"/><path d="M-3 -30L-2.6 -94H2.6L3 -30L3.4 -4H-3.4Z" fill="#2a1a12" stroke="#140c08" stroke-width=".8"/><path d="M-2.8 -94L-4 -108Q-4 -116 1 -116Q6 -115 4.6 -110Q3 -107 1.6 -110M2.8 -94L4 -106" fill="none" stroke="${ol}" stroke-width="3.4" stroke-linecap="round"/><path d="M-3 -94H3L3.6 -108H-3.6Z" fill="${base}"/>${[-98,-105].map(y=>`<path d="M-9 ${y}H9" stroke="#d9dde3" stroke-width="1.5" stroke-linecap="round"/><circle cx="-9" cy="${y}" r="2" fill="#d9dde3"/><circle cx="9" cy="${y}" r="2" fill="#d9dde3"/>`).join('')}<path d="M-10 4C-7 5 -12 13 -8 16M10 4C7 5 12 13 8 16" stroke="#1a1210" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M-7 14L-5 9H5L7 14Z" fill="#e8c795" stroke="#7a5230" stroke-width=".6"/><path d="M-3.4 20H3.4L2.4 34H-2.4Z" fill="#1f1512"/>${st4.map(x=>`<path d="M${x*.8} -94L${x*1.5} 10L${x} 21" stroke="#f2f2f2" stroke-width=".6" fill="none" opacity=".9"/>`).join('')}`}
 /* 베이스: 넥이 길고 줄감개가 넷 */
  let g=`<rect x="-3.8" y="-98" width="7.6" height="${98+top+4}" rx="1.5" fill="${fb}" stroke="${pShade(fb,-.45)}" stroke-width="1"/>`;
@@ -3870,11 +3873,11 @@ function pGuitar(t,col,uid,defs){const fill=pFill(col,'gb'+uid,defs),base=pSolid
  g+='</g><path d="M-2.4 16V-106M-.8 16V-110M.8 16V-110M2.4 16V-106" stroke="#f2f2f2" stroke-width=".6" opacity=".85"/>';return g}
 /* 머리카락: 뒤쪽 / 앞쪽 */
 function pHair(st,hx,hy,hr,hc,part,acc){const U=(a,b)=>(hx+a*hr).toFixed(1)+' '+(hy+b*hr).toFixed(1),ol=pShade(hc,-.42),sw=(hr*.06).toFixed(1),P=d=>`<path d="${d}" fill="${hc}" stroke="${ol}" stroke-width="${sw}" stroke-linejoin="round"/>`,C=(a,b,r)=>`<circle cx="${(hx+a*hr).toFixed(1)}" cy="${(hy+b*hr).toFixed(1)}" r="${(r*hr).toFixed(1)}" fill="${hc}" stroke="${ol}" stroke-width="${sw}"/>`;
- const F_CAP=`M${U(-1.04,.05)}C${U(-1.12,-1.2)} ${U(1.12,-1.2)} ${U(1.04,.05)}C${U(.86,-.42)} ${U(.45,-.52)} ${U(.08,-.42)}C${U(-.25,-.56)} ${U(-.8,-.5)} ${U(-1.04,.05)}Z`,
-  F_SWEEP=`M${U(-1.05,.12)}C${U(-1.14,-1.2)} ${U(1.14,-1.2)} ${U(1.05,.12)}C${U(.95,-.25)} ${U(.7,-.5)} ${U(.35,-.55)}C${U(-.05,-.55)} ${U(-.55,-.3)} ${U(-1.05,.12)}Z`,
-  F_BANGS=`M${U(-1.06,.18)}C${U(-1.16,-1.2)} ${U(1.16,-1.2)} ${U(1.06,.18)}L${U(.98,-.2)}L${U(-.98,-.2)}Z`,
-  F_PART=`M${U(-1.06,.28)}C${U(-1.15,-1.2)} ${U(1.15,-1.2)} ${U(1.06,.28)}C${U(.9,-.3)} ${U(.4,-.7)} ${U(0,-.72)}C${U(-.4,-.7)} ${U(-.9,-.3)} ${U(-1.06,.28)}Z`,
-  F_SMOOTH=`M${U(-1.04,.05)}C${U(-1.1,-1.18)} ${U(1.1,-1.18)} ${U(1.04,.05)}C${U(.75,-.5)} ${U(-.75,-.5)} ${U(-1.04,.05)}Z`,
+ const F_CAP=`M${U(-1.04,.05)}C${U(-1.12,-1.44)} ${U(1.12,-1.44)} ${U(1.04,.05)}C${U(.86,-.42)} ${U(.45,-.52)} ${U(.08,-.42)}C${U(-.25,-.56)} ${U(-.8,-.5)} ${U(-1.04,.05)}Z`,
+  F_SWEEP=`M${U(-1.05,.12)}C${U(-1.14,-1.44)} ${U(1.14,-1.44)} ${U(1.05,.12)}C${U(.95,-.25)} ${U(.7,-.5)} ${U(.35,-.55)}C${U(-.05,-.55)} ${U(-.55,-.3)} ${U(-1.05,.12)}Z`,
+  F_BANGS=`M${U(-1.06,.18)}C${U(-1.16,-1.44)} ${U(1.16,-1.44)} ${U(1.06,.18)}L${U(.98,-.2)}L${U(-.98,-.2)}Z`,
+  F_PART=`M${U(-1.06,.28)}C${U(-1.15,-1.44)} ${U(1.15,-1.44)} ${U(1.06,.28)}C${U(.9,-.3)} ${U(.4,-.7)} ${U(0,-.72)}C${U(-.4,-.7)} ${U(-.9,-.3)} ${U(-1.06,.28)}Z`,
+  F_SMOOTH=`M${U(-1.04,.05)}C${U(-1.1,-1.44)} ${U(1.1,-1.44)} ${U(1.04,.05)}C${U(.75,-.5)} ${U(-.75,-.5)} ${U(-1.04,.05)}Z`,
   HL=`<path d="M${U(-.45,-.84)}Q${U(0,-1.02)} ${U(.42,-.86)}" stroke="${pShade(hc,.45)}" stroke-width="${(hr*.08).toFixed(1)}" fill="none" stroke-linecap="round" opacity=".55"/>`;
  if(st==1){if(part=='back')return '';return P(`M${U(-.18,-.92)}Q${U(-.1,-1.38)} ${U(.32,-1.22)}Q${U(.08,-1.12)} ${U(.1,-.92)}Z`)}
  const s=acc;
@@ -3916,7 +3919,7 @@ function petVec(sp,st,skin,o){o=o||{};const S=SPC[sp]||SPC[0],uid=++PUID,K=SKINS
   pants=pk=='skin'?skc:pk,gcol=K.g||S[12],ot=st==2?(sp%3==0?'tee':'hoodie'):S[5],efc=r==4?'#7d8fff':r==3?'#f5b700':PEFC[S[13]]||'#4f8ff7',
   hat=K.acc=='beanie'?'beanie':st>=3?(r==3&&leg?'crown':S[9]):'',hatc=K.acc=='beanie'?'#e85d75':S[14]||o2,
   eye=K.acc=='shades'?'shades':st>=3?S[10]:st==2&&S[10]=='round'?'round':'',OL=c=>pShade(c,-.45);
- const L=st==1?{hx:100,hy:98,hr:38,gs:.5,gx:101,gy:158,ga:58}:st==2?{hx:100,hy:72,hr:33,gs:.8,gx:95,gy:146,ga:50,ty:104,tb:150,fy:182}:{hx:100,hy:62,hr:31,gs:1.12,gx:92,gy:139,ga:44,ty:94,tb:148,fy:184},up=S[11]=='up';
+ const L=st==1?{hx:100,hy:98,hr:38,gs:.5,gx:101,gy:158,ga:58}:st==2?{hx:100,hy:72,hr:33,gs:.8,gx:95,gy:146,ga:50,ty:104,tb:150,fy:182}:{hx:100,hy:62,hr:31,gs:1.12,gx:92,gy:139,ga:44,ty:94,tb:148,fy:184},up=S[11]=='up',ba=S[15]=='ba'&&st>=3;
  if(leg){L.gx=94;L.gy=135;L.ga=38}
  if(up)Object.assign(L,st==1?{gx:134,gy:156,ga:6,gs:.6}:st==2?{gx:134,gy:144,ga:5,gs:.88}:{gx:140,gy:134,ga:5,gs:1.1});
  const{hx,hy,hr}=L,A=L.ga*Math.PI/180,cs=Math.cos(A),sn=Math.sin(A),GP=(x,y)=>[L.gx+L.gs*(x*cs-y*sn),L.gy+L.gs*(x*sn+y*cs)];
@@ -3980,8 +3983,11 @@ function petVec(sp,st,skin,o){o=o||{};const S=SPC[sp]||SPC[0],uid=++PUID,K=SKINS
  /* 베이스 · 팔 */
  b+=`<g transform="translate(${f(L.gx)} ${f(L.gy)}) rotate(${L.ga}) scale(${L.gs})">${pGuitar(S[11],gcol,uid,defs)}</g>`;
  const[s1x,s1y]=st==1?[80,142]:[77,L.ty+10],[s2x,s2y]=st==1?[120,142]:[123,L.ty+10],[h1x,h1y]=up?GP(-3,-12):GP(7,leg?6:4),[h2x,h2y]=GP(0,up?-52:st==1?-48:leg?-66:-60),aw=st==1?9:st==2?10:11,arm=(x1,y1,cx,cy,x2,y2,c)=>`<path d="M${f(x1)} ${f(y1)}Q${f(cx)} ${f(cy)} ${f(x2)} ${f(y2)}" stroke="${OL(c)}" stroke-width="${aw+3}" fill="none" stroke-linecap="round"/><path d="M${f(x1)} ${f(y1)}Q${f(cx)} ${f(cy)} ${f(x2)} ${f(y2)}" stroke="${c}" stroke-width="${aw}" fill="none" stroke-linecap="round"/>`,hand=(x,y)=>`<circle cx="${f(x)}" cy="${f(y)}" r="${f(aw*.55)}" fill="${skc}" stroke="${OL(skc)}" stroke-width="1.6"/>`;
- b+=arm(s2x,s2y,s2x+14,s2y+16,h2x,h2y,sleeve)+hand(h2x,h2y);
- b+=`<g class="pstr" style="transform-origin:${s1x}px ${s1y}px">${arm(s1x,s1y,s1x-9,h1y-4,h1x,h1y,sleeve)}${hand(h1x,h1y)}</g>`;
+ /* 블랙암: 어깨 아래부터 손목까지 새까만 팔 한쪽. 두 팔 다 반소매로 */
+ const cuff=(x,y,x2,y2)=>`<path d="M${f(x)} ${f(y)}L${f(x2)} ${f(y2)}" stroke="${OL(o1)}" stroke-width="${aw+6}" stroke-linecap="round"/><path d="M${f(x)} ${f(y)}L${f(x2)} ${f(y2)}" stroke="${o1}" stroke-width="${aw+3}" stroke-linecap="round"/>`;
+ const inkArm=(x1,y1,cx,cy,x2,y2)=>{const q=`M${f(x1)} ${f(y1)}Q${f(cx)} ${f(cy)} ${f(x2)} ${f(y2)}`;return `<path d="${q}" stroke="#9aa3c8" stroke-width="${aw+3.6}" fill="none" stroke-linecap="round"/><path d="${q}" stroke="#0c0c11" stroke-width="${aw+.8}" fill="none" stroke-linecap="round"/><path d="${q}" stroke="#4d5270" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8" transform="translate(-2.6 -.6)"/>`};
+ b+=arm(s2x,s2y,s2x+14,s2y+16,h2x,h2y,ba?skc:sleeve)+hand(h2x,h2y)+(ba?cuff(s2x-1,s2y-2,s2x+2,s2y+2):'');
+ b+=`<g class="pstr" style="transform-origin:${s1x}px ${s1y}px">${ba?inkArm(s1x,s1y,s1x-12,h1y-2,h1x-2,h1y):arm(s1x,s1y,s1x-9,h1y-4,h1x,h1y,sleeve)}${hand(h1x,h1y)}${ba?cuff(s1x+1,s1y-2,s1x-2,s1y+3):''}</g>`;
  if(K.acc=='pedal')b+=`<g><rect x="30" y="173" width="46" height="14" rx="3" fill="#2a2d36"/>${[['#ff9f1c',33],['#3a86ff',48],['#2ec4b6',63]].map(([c,x])=>`<rect x="${x}" y="174.5" width="11" height="10" rx="2" fill="${c}" stroke="#1a1c22" stroke-width="1"/><circle cx="${x+5.5}" cy="177.5" r="1.3" fill="#1a1c22"/><circle cx="${x+5.5}" cy="182" r="1.6" fill="#d9dde3"/>`).join('')}</g>`;
  b+='</g>';
  let fx='';
@@ -4087,18 +4093,20 @@ function pxDraw(sp,st,skin,o){const S=SPC[sp]||SPC[0],K=SKINS[skin]||SKINS.base,
  if(eye=='star'){ex.forEach(x=>{[[0,-1],[-1,0],[0,0],[1,0],[0,1]].forEach(([a,b])=>P(x+a,ey+b,'#ffd23f'));P(x,ey+2,'#ffd23f')});eyesO=[];eyesC=[]}
  if(K.acc=='headset'){R(xl,top-1,xr-xl+1,1,'#2a2d36');R(xl-1,ey-1,2,3,'#2a2d36');R(xr,ey-1,2,3,'#2a2d36');P(xl-1,ey,o2);P(xr+1,ey,o2)}
  /* 베이스 */
- const G=new Array(W*H).fill(null),GP=(x,y,c)=>{x=Math.round(x);y=Math.round(y);if(c&&x>=0&&y>=0&&x<W&&y<H)G[y*W+x]=c},t=S[11],up=t=='up',burst=gcol.startsWith('burst:'),[gc1,gc2]=burst?gcol.split(':').slice(1):[gcol,pShade(gcol,-.42)],ac=up||t=='acou'||t=='clas'||t=='arch',maple=t=='strat'||t=='tele',
-  g=up?(bb?{b:[32.5,40.4,2.9,3],u:[32.5,37,2.1,2],n:[32,35,32,27],h:[32,25]}:tn?{b:[33.5,38.4,3.9,4],u:[33.5,33,2.9,2.8],n:[33,31,33,18],h:[33,14]}:{b:[34.5,38,4.6,4.7],u:[34.5,31.6,3.4,3.3],n:[34,29,34,12],h:[34,8]}):bb?{b:[21.5,40.6,2.9,2.6],u:[23.5,38.6,2.1,1.9],n:[24,38,29,33],h:[29,31]}:tn?{b:[21,35.4,3.9,3.6],u:[23.4,32.8,2.9,2.7],n:[24,31,34,21],h:[34,17]}:{b:[20.6,34.6,4.6,4.3],u:[23.4,31.6,3.4,3.1],n:[24,30,36,18],h:[36,14]},
+ const G=new Array(W*H).fill(null),GP=(x,y,c)=>{x=Math.round(x);y=Math.round(y);if(c&&x>=0&&y>=0&&x<W&&y<H)G[y*W+x]=c},t=S[11],up=t=='up',hl=t=='hl',burst=gcol.startsWith('burst:'),[gc1,gc2]=burst?gcol.split(':').slice(1):[gcol,pShade(gcol,-.42)],ac=up||t=='acou'||t=='clas'||t=='arch',maple=t=='strat'||t=='tele',
+  g=hl?(bb?{b:[21.5,40.6,2.5,2.2],u:[23.3,38.8,1.8,1.6],n:[24,38,27,34],h:[28,33]}:tn?{b:[21.2,35,3.3,3],u:[23.4,32.8,2.5,2.2],n:[24,31,32,23],h:[33,22]}:{b:[20.8,34.2,3.9,3.6],u:[23.4,31.6,2.9,2.6],n:[24,30,34,20],h:[35,19]}):up?(bb?{b:[32.5,40.4,2.9,3],u:[32.5,37,2.1,2],n:[32,35,32,27],h:[32,25]}:tn?{b:[33.5,38.4,3.9,4],u:[33.5,33,2.9,2.8],n:[33,31,33,18],h:[33,14]}:{b:[34.5,38,4.6,4.7],u:[34.5,31.6,3.4,3.3],n:[34,29,34,12],h:[34,8]}):bb?{b:[21.5,40.6,2.9,2.6],u:[23.5,38.6,2.1,1.9],n:[24,38,29,33],h:[29,31]}:tn?{b:[21,35.4,3.9,3.6],u:[23.4,32.8,2.9,2.7],n:[24,31,34,21],h:[34,17]}:{b:[20.6,34.6,4.6,4.3],u:[23.4,31.6,3.4,3.1],n:[24,30,36,18],h:[36,14]},
   gs=ac?1:.88;
  const fb=maple?'#d9a066':'#4a2c1a';Ln(g.n[0],g.n[1],g.n[2],g.n[3],fb,1,GP);Ln(g.n[0]+1,g.n[1],g.n[2]+1,g.n[3],pShade(fb,-.15),1,GP);
- const hsC=maple?'#d9a066':t=='v'?gc1:ac?'#8a5a32':'#24201e';R2(g.h[0],g.h[1],bb?2:3,bb?2:4,hsC);if(!bb){GP(g.h[0]-1,g.h[1],'#d9dde3');GP(g.h[0]-1,g.h[1]+2,'#d9dde3');GP(g.h[0]+3,g.h[1]+1,'#d9dde3');GP(g.h[0]+3,g.h[1]+3,'#d9dde3')}
+ if(hl&&!bb)Ln(g.n[0],g.n[1]+1,g.n[2],g.n[3]+1,'#1d1310',1,GP);
+ const hsC=maple?'#d9a066':t=='v'?gc1:ac?'#8a5a32':'#24201e';if(hl){GP(g.h[0],g.h[1],'#c9cfdd');GP(g.h[0],g.h[1]+1,'#c9cfdd')}else R2(g.h[0],g.h[1],bb?2:3,bb?2:4,hsC);if(!bb&&!hl){GP(g.h[0]-1,g.h[1],'#d9dde3');GP(g.h[0]-1,g.h[1]+2,'#d9dde3');GP(g.h[0]+3,g.h[1]+1,'#d9dde3');GP(g.h[0]+3,g.h[1]+3,'#d9dde3')}
  function R2(x,y,w,h,c){for(let j=0;j<h;j++)for(let i=0;i<w;i++)GP(x+i,y+j,c)}
  const BM=new Array(W*H).fill(false),BP=(x,y)=>{x=Math.round(x);y=Math.round(y);if(x>=0&&y>=0&&x<W&&y<H)BM[y*W+x]=true};
  if(t=='v'){Ln(g.u[0]+.5,g.u[1]-.5,g.b[0]-g.b[2]+.5,g.b[1]-.5,1,2,BP);Ln(g.u[0]+.5,g.u[1]-.5,g.b[0]+.5,g.b[1]+g.b[3]-.5,1,2,BP)}
- else{E(g.b[0],g.b[1],g.b[2]*gs,g.b[3]*gs,1,null,BP);E(g.u[0],g.u[1],g.u[2]*gs,g.u[3]*gs,1,null,BP);if(!bb&&!ac&&t!='lp'){const n=t=='sg'?5:4;for(let i=0;i<n;i++)for(let k=0;k<2;k++)BP(g.u[0]-3+k+i*.5,g.u[1]-1-i);for(let i=0;i<2;i++)for(let k=0;k<2;k++)BP(g.u[0]+3+k,g.u[1]+1-i)}}
+ else{E(g.b[0],g.b[1],g.b[2]*gs,g.b[3]*gs,1,null,BP);E(g.u[0],g.u[1],g.u[2]*gs,g.u[3]*gs,1,null,BP);if(!bb&&!ac&&!hl&&t!='lp'){const n=t=='sg'?5:4;for(let i=0;i<n;i++)for(let k=0;k<2;k++)BP(g.u[0]-3+k+i*.5,g.u[1]-1-i);for(let i=0;i<2;i++)for(let k=0;k<2;k++)BP(g.u[0]+3+k,g.u[1]+1-i)}}
  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(BM[y*W+x]){const edge=[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>!BM[(y+dy)*W+x+dx]);GP(x,y,edge?gc2:gc1)}
  const[bx,by]=[Math.round(g.b[0]+.5),Math.round(g.b[1])],[ux,uy]=[Math.round(g.u[0]),Math.round(g.u[1])];
  if(t=='acou'||t=='clas'){GP(ux-1,uy+1,'#2a1d16');GP(ux,uy+1,'#2a1d16');GP(ux-1,uy+2,'#2a1d16');GP(ux,uy+2,'#2a1d16');if(!bb)GP(bx-1,by+2,'#3a2418')}
+ else if(hl){if(!bb){R2(bx-1,by-1,2,1,'#1a1a20');R2(bx-2,by+1,2,1,'#1a1a20');[[bx-4,by+2],[bx-3,by+3],[bx-2,by+3]].forEach(([x,y])=>GP(x,y,'#d9dde3'))}GP(ux+1,uy-1,'#ffffff')}
  else if(up){if(!bb)[[bx-3,by-2],[bx-3,by-1],[bx+1,by-2],[bx+1,by-1]].forEach(([x,y])=>GP(x,y,'#1a1210'));R2(bx-1,by-6,1,5,'#2a1a12');R2(bx-1,by+1,1,2,'#1f1512');GP(bx-1,44,'#8a8f99')}
  else if(t=='arch'){GP(bx-3,by-1,'#1a1210');GP(bx-3,by,'#1a1210');GP(bx+1,by-2,'#1a1210');GP(bx+1,by-1,'#1a1210')}
  else if(!bb){const pg=t=='strat'||t=='tele'?'#f6f3ea':'#1f1f26';GP(bx,by-1,pg);GP(bx+1,by-1,pg);GP(bx,by,pg);if(t!='v'){GP(bx-1,by,pg);GP(bx-1,by+1,pg)}GP(ux-1,uy+1,'#d9dde3');GP(ux,uy+2,'#d9dde3');if(t=='lp')GP(bx+1,by+2,'#e8b04a')}
@@ -4107,6 +4115,7 @@ function pxDraw(sp,st,skin,o){const S=SPC[sp]||SPC[0],K=SKINS[skin]||SKINS.base,
  if(up){const[a,b,c,d]=bb?[[27,38],[30,37],[29,36],[31,30]]:tn?[[20,30],[30,33],[29,29],[32,24]]:[[19,28],[30,31],[29,27],[33,21]];Ln(a[0],a[1],b[0],b[1],bb?o1:sleeve,2);R(b[0]+1,b[1],2,2,skc);Ln(c[0],c[1],d[0]-1,d[1]+1,bb?o1:sleeve,2);R(d[0],d[1],2,2,skc)}
  else if(bb){Ln(20,38,21,39,o1,2);R(21,40,2,2,skc);Ln(28,37,27,36,o1,2);R(26,35,2,2,skc)}
  else if(tn){Ln(19,29,20,32,sleeve,2);R(21,33,2,2,skc);Ln(28,29,29,27,sleeve,2);R(29,25,2,2,skc)}
+ else if(S[15]=='ba'){Ln(29,27,30,25,skc,2);R(30,23,2,2,skc);R(28,26,3,2,o1);/* 블랙암 */Ln(16,28,17,32,'#0c0c11',3);Ln(17,32,20,33,'#0c0c11',2);P(16,29,'#4d5270');P(16,31,'#4d5270');P(17,33,'#4d5270');R(21,32,2,2,skc);R(16,26,4,2,o1)}
  else{Ln(18,27,20,31,sleeve,2);R(21,32,2,2,skc);Ln(29,27,30,25,sleeve,2);R(30,23,2,2,skc)}
  if(K.acc=='pedal'){R(5,41,13,4,'#2a2d36');[['#ff9f1c',6],['#3a86ff',10],['#2ec4b6',14]].forEach(([c,x])=>{R(x,41,3,3,c);P(x+1,42,'#d9dde3')})}
  outline(buf,PXO);
